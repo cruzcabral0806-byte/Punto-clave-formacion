@@ -156,7 +156,7 @@
         .about-content h2 { color: var(--primary-dark); font-size: 1.6rem; margin-bottom: 1rem; border-bottom: 2px solid var(--accent-orange); padding-bottom: 0.4rem; display: inline-block; }
         .about-content p { color: var(--texto-parrafos); font-size: 1.05rem; margin-bottom: 1.2rem; text-align: justify; }
 
-        /* Estructura Grid: 2 columnas exactas para Misión y Visión arriba, y Valores ocupando todo el ancho abajo */
+        /* Estructura Grid: 2 columnas exactas para Misión y Visión arriba, y tarjetas de ancho completo abajo */
         .mision-vision-grid { 
             display: grid; 
             grid-template-columns: repeat(2, 1fr); 
@@ -175,9 +175,11 @@
         }
         .mv-card h3 { color: var(--secondary); font-size: 1.3rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; }
         .mv-card h3 i { color: var(--accent-orange); }
-        .mv-card p { color: var(--texto-parrafos); font-size: 1rem; margin-bottom: 0; text-align: left; }
+        .mv-card p { color: var(--texto-parrafos); font-size: 1rem; margin-bottom: 1rem; text-align: left; }
+        .mv-card p:last-child { margin-bottom: 0; }
         .mv-card ul { list-style-type: disc; padding-left: 1.2rem; color: var(--texto-parrafos); text-align: left; }
-        .mv-card ul li { margin-bottom: 0.4rem; font-size: 1rem; }
+        .mv-card ul li { margin-bottom: 0.55rem; font-size: 1rem; }
+        .mv-card ul li:last-child { margin-bottom: 0; }
 
         .btn-volver { display: inline-block; margin-bottom: 1.5rem; color: var(--secondary); text-decoration: none; font-weight: bold; }
         .btn-volver:hover { color: var(--primary); }
@@ -272,6 +274,17 @@
                         <li><strong>Compromiso:</strong> Asumimos cada proceso de capacitación con responsabilidad, dedicación y un firme compromiso con el desarrollo de nuestros participantes y organizaciones.</li>
                         <li><strong>Innovación:</strong> Evolucionamos constantemente para integrar nuevos conocimientos, metodologías y herramientas que optimicen el aprendizaje.</li>
                         <li><strong>Ética:</strong> Fomentamos la honestidad, el respeto y la transparencia en cada una de nuestras relaciones académicas y profesionales.</li>
+                    </ul>
+                </div>
+                <div class="mv-card full-width">
+                    <h3><i class="fa-solid fa-industry"></i> Nuestra Experiencia y Sectores</h3>
+                    <p>A lo largo de nuestra trayectoria, hemos colaborado en el desarrollo y capacitación de equipos de trabajo pertenecientes a organizaciones líderes e instituciones de alto impacto en México. Nuestra metodología se adapta a las exigencias técnicas y operativas de sectores clave como:</p>
+                    <ul>
+                        <li><strong>Infraestructura y Obra Pública:</strong> Capacitación especializada para dependencias gubernamentales y organismos encargados del desarrollo urbano y construcción.</li>
+                        <li><strong>Sector Aeronáutico y Transporte:</strong> Formación enfocada en la eficiencia operativa y gestión dentro de grupos aeroportuarios y logística.</li>
+                        <li><strong>Agroindustria y Manufactura:</strong> Programas prácticos diseñados para optimizar procesos en la industria azucarera y de transformación.</li>
+                        <li><strong>Sector Público y Seguridad Social:</strong> Actualización profesional para instituciones dedicadas a la administración de fondos y servicios públicos.</li>
+                        <li><strong>Minería y Ecosistema Empresarial:</strong> Desarrollo de talento y herramientas de gestión para compañías del sector extractivo y organizaciones de alto crecimiento.</li>
                     </ul>
                 </div>
             </div>
