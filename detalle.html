@@ -106,11 +106,15 @@
         .contacto-box p { font-weight: 700; color: var(--secondary); font-size: 1.02rem; }
 
         .editor-admin-box { display: none; background: #f1f5f9; padding: 1.75rem; border-radius: 14px; margin-top: 2rem; border: 2px dashed var(--primary); }
+        .auth-box-inline { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 1rem; margin-bottom: 1.25rem; }
+        .auth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; align-items: end; }
         .form-group { margin-bottom: 1rem; }
         .form-group label { display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.3rem; color: #1e293b; }
         .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 0.55rem 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px; background: white; }
         .btn-guardar { background: var(--secondary); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; width: 100%; transition: background 0.2s ease, transform 0.2s ease; }
         .btn-guardar:hover { background: var(--primary); transform: translateY(-2px); }
+        .btn-auth { background: var(--primary-dark); color: white; border: none; padding: 0.55rem 1rem; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .btn-auth-out { background: #ef4444; color: white; border: none; padding: 0.45rem 0.9rem; border-radius: 8px; font-weight: bold; cursor: pointer; }
 
         footer { background-color: var(--secondary); color: #cbd5e1; padding: 3rem 1rem 1.5rem 1rem; margin-top: 4rem; border-top: 4px solid var(--primary); }
         .footer-content { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; text-align: left; font-size: 0.95rem; }
@@ -234,6 +238,18 @@
                 <div class="editor-admin-box" id="editorAdmin">
                     <h3 style="margin-bottom: 1rem; color: var(--primary-dark);"><i class="fa-solid fa-pen-to-square"></i> Editar esta Oferta</h3>
 
+                    <div class="auth-box-inline">
+                        <div id="detalleLoginForm" class="auth-grid">
+                            <div class="form-group" style="margin-bottom:0;"><label>Correo admin:</label><input type="email" id="detalleEmailInput" placeholder="admin@ejemplo.com"></div>
+                            <div class="form-group" style="margin-bottom:0;"><label>Contraseña:</label><input type="password" id="detallePasswordInput" placeholder="••••••••"></div>
+                            <div><button type="button" class="btn-auth" id="btnDetalleLogin">Iniciar Sesión</button></div>
+                        </div>
+                        <div id="detalleUserInfo" style="display:none; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                            <span style="font-size:0.88rem; color:#16a34a; font-weight:700;"><i class="fa-solid fa-circle-check"></i> Sesión activa: <span id="detalleUserEmail"></span></span>
+                            <button type="button" class="btn-auth-out" id="btnDetalleLogout">Cerrar Sesión</button>
+                        </div>
+                    </div>
+
                     <div class="form-group"><label>Título:</label><input type="text" id="editTitulo"></div>
                     <div class="form-group"><label>Categoría / Carpeta:</label><select id="editCarpeta"></select></div>
 
@@ -290,6 +306,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAA_oi-Y-TVU6OT-ti6CPms8-1Rsvn5DH8",
@@ -302,6 +319,7 @@
 
         const app = initializeApp(firebaseConfig);
         const dbFirestore = getFirestore(app);
+        const auth = getAuth(app);
 
         const menuToggle = document.getElementById('menuToggle');
         const headerNav = document.getElementById('headerNav');
@@ -313,6 +331,40 @@
                 if (icon) { icon.classList.toggle('fa-bars'); icon.classList.toggle('fa-xmark'); }
             });
         }
+
+        const btnDetalleLogin = document.getElementById('btnDetalleLogin');
+        if (btnDetalleLogin) {
+            btnDetalleLogin.addEventListener('click', async () => {
+                const email = document.getElementById('detalleEmailInput').value.trim();
+                const password = document.getElementById('detallePasswordInput').value.trim();
+                if (!email || !password) return alert("Ingresa correo y contraseña.");
+                try {
+                    await signInWithEmailAndPassword(auth, email, password);
+                    alert("Sesión iniciada.");
+                } catch (err) {
+                    alert("Error al iniciar sesión [" + err.code + "]: " + err.message);
+                }
+            });
+        }
+
+        const btnDetalleLogout = document.getElementById('btnDetalleLogout');
+        if (btnDetalleLogout) {
+            btnDetalleLogout.addEventListener('click', () => signOut(auth).then(() => alert("Sesión cerrada.")));
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            const loginForm = document.getElementById('detalleLoginForm');
+            const userInfo = document.getElementById('detalleUserInfo');
+            const userEmailSpan = document.getElementById('detalleUserEmail');
+            if (user) {
+                if (loginForm) loginForm.style.display = 'none';
+                if (userInfo) userInfo.style.display = 'flex';
+                if (userEmailSpan) userEmailSpan.innerText = user.email;
+            } else {
+                if (loginForm) loginForm.style.display = 'grid';
+                if (userInfo) userInfo.style.display = 'none';
+            }
+        });
 
         const CARPETAS_DEFINIDAS = [
             { id: "Próximos Cursos", nombre: "Próximos Cursos" },
@@ -540,32 +592,45 @@
             if (!ofertaActual && idOferta) return alert("No se localizó la oferta actual para actualizar.");
 
             const index = (datosDB.ofertas || []).findIndex(o => Number(o.id) === Number(idOferta));
-            if (index !== -1) {
-                datosDB.ofertas[index].titulo = document.getElementById('editTitulo').value.trim();
-                datosDB.ofertas[index].carpeta = document.getElementById('editCarpeta').value;
-                datosDB.ofertas[index].detalleCompleto = document.getElementById('editDetalle').value.trim();
+            if (index === -1) return alert("No se encontró el curso en la base de datos.");
 
-                datosDB.ofertas[index].datosCurso = {
-                    fechas: document.getElementById('editFechas').value.trim(),
-                    horario: document.getElementById('editHorario').value.trim(),
-                    modalidad: document.getElementById('editModalidad').value.trim(),
-                    duracion: document.getElementById('editDuracion').value.trim(),
-                    inversion: document.getElementById('editInversion').value.trim(),
-                    aprenderas: document.getElementById('editAprenderas').value.trim(),
-                    paraQuien: document.getElementById('editParaQuien').value.trim(),
-                    temario: document.getElementById('editTemario').value.trim()
-                };
+            const respaldoOferta = structuredClone(datosDB.ofertas[index]);
 
-                datosDB.ofertas[index].seccion = (datosDB.ofertas[index].carpeta === "Área de capacitación") ? "catalogo" : "servicios";
-                ofertaActual = datosDB.ofertas[index];
+            datosDB.ofertas[index].titulo = document.getElementById('editTitulo').value.trim();
+            datosDB.ofertas[index].carpeta = document.getElementById('editCarpeta').value;
+            datosDB.ofertas[index].detalleCompleto = document.getElementById('editDetalle').value.trim();
+
+            datosDB.ofertas[index].datosCurso = {
+                fechas: document.getElementById('editFechas').value.trim(),
+                horario: document.getElementById('editHorario').value.trim(),
+                modalidad: document.getElementById('editModalidad').value.trim(),
+                duracion: document.getElementById('editDuracion').value.trim(),
+                inversion: document.getElementById('editInversion').value.trim(),
+                aprenderas: document.getElementById('editAprenderas').value.trim(),
+                paraQuien: document.getElementById('editParaQuien').value.trim(),
+                temario: document.getElementById('editTemario').value.trim()
+            };
+
+            datosDB.ofertas[index].seccion = (datosDB.ofertas[index].carpeta === "Área de capacitación") ? "catalogo" : "servicios";
+
+            const payload = { ofertas: datosDB.ofertas };
+            const payloadBytes = new Blob([JSON.stringify(payload)]).size;
+            if (payloadBytes > 960000) {
+                datosDB.ofertas[index] = respaldoOferta;
+                return alert(`El tamaño de los datos (${(payloadBytes / 1024).toFixed(1)} KB) supera el margen seguro del límite de 1 MB de Firestore.`);
             }
 
             try {
                 const docRef = doc(dbFirestore, "configuracion", "general");
-                await setDoc(docRef, { ofertas: datosDB.ofertas }, { merge: true });
+                await setDoc(docRef, payload, { merge: true });
+                ofertaActual = datosDB.ofertas[index];
                 alert('¡Detalle actualizado correctamente!');
                 renderizarDetalle();
-            } catch (e) { console.error(e); alert("Error al guardar."); }
+            } catch (e) {
+                datosDB.ofertas[index] = respaldoOferta;
+                console.error("Error al guardar en Firestore:", e);
+                alert(`Error al guardar [${e.code || 'firestore'}]: ${e.message}`);
+            }
         });
 
         cargarDetalle();
