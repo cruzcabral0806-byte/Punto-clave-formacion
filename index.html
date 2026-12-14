@@ -96,8 +96,9 @@
         .carrusel-btn.prev { left: 10px; }
         .carrusel-btn.next { right: 10px; }
 
-        .section-title-center { text-align: center; font-size: 2rem; margin-bottom: 2rem; color: var(--texto-titulos); position: relative; font-weight: 700; scroll-margin-top: 100px; }
-        .section-title-center::after { content: ''; display: block; width: 80px; height: 4px; background: var(--accent-orange); margin: 0.5rem auto 0 auto; border-radius: 2px; }
+        .section-title-center { text-align: center; font-size: 2rem; margin-bottom: 0.5rem; color: var(--texto-titulos); position: relative; font-weight: 700; scroll-margin-top: 100px; }
+        .section-title-center::after { content: ''; display: block; width: 60px; height: 4px; background: var(--accent-orange); margin: 0.5rem auto 0 auto; border-radius: 2px; }
+        .section-intro { text-align: center; color: var(--texto-parrafos); margin-bottom: 2.5rem; font-size: 1rem; }
 
         .carpetas-container { display: none; }
 
@@ -105,7 +106,10 @@
         .oferta-card { background: white; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); border: 1px solid #e2e8f0; transition: transform 0.2s, box-shadow 0.2s; overflow: hidden; display: flex; flex-direction: column; }
         .oferta-card:hover { transform: translateY(-4px); box-shadow: 0 12px 20px rgba(0,0,0,0.08); border-color: var(--primary); }
         .oferta-card img { width: 100%; height: 160px; object-fit: cover; background-color: #cbd5e1; }
-        .oferta-content { padding: 1.2rem; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; text-align: center; }
+        .oferta-content { padding: 1.2rem; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+        .oferta-content h3 { font-size: 1.05rem; color: var(--texto-titulos); font-weight: 700; margin-bottom: 0.4rem; text-transform: uppercase; }
+        .oferta-fecha { font-size: 0.85rem; color: var(--accent-orange); font-weight: bold; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.4rem; }
+        .oferta-desc { font-size: 0.85rem; color: var(--texto-parrafos); line-height: 1.4; }
         .btn-eliminar { background: #ef4444; color: white; border: none; padding: 0.4rem 0.8rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem; margin-top: 0.8rem; width: 100%; }
         body:not(.es-admin) .btn-eliminar { display: none !important; }
 
@@ -130,30 +134,7 @@
         .admin-link-item { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 0.4rem; margin-top: 0.4rem; border-radius: 4px; border: 1px solid #e2e8f0; font-size: 0.8rem;}
         .btn-mini-borrar { background: #ef4444; color: white; border: none; padding: 0.1rem 0.4rem; border-radius: 3px; cursor: pointer;}
 
-        footer { background-color: var(--secondary); color: #cbd5e1; padding: 3rem 1rem 1.5rem 1rem; margin-top: 4rem; border-top: 4px solid var(--primary); }
-        .footer-content { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; text-align: left; font-size: 0.95rem; }
-        .footer-box h4 { color: white; font-size: 1.2rem; margin-bottom: 1rem; border-bottom: 2px solid var(--primary); padding-bottom: 5px; display: inline-block; }
-        .footer-box p { margin-bottom: 0.5rem; color: #94a3b8; }
-        .footer-box i { color: var(--primary); margin-right: 8px; }
-        .footer-bottom { text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #334155; font-size: 0.85rem; color: #64748b; }
-        .buttons-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
-        .btn-contacto { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; color: white; text-decoration: none; border-radius: 50px; font-weight: bold; }
-        .btn-dinamico { background-color: #475569; }
-
-        #loadingOverlay { position: fixed; top:0; left:0; width:100%; height:100%; background: white; z-index: 9999; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; font-weight: bold; color: var(--primary); }
-
-        @media (max-width: 868px) {
-            .hero-section { grid-template-columns: 1fr; padding: 1.5rem; }
-            .menu-toggle { display: block; }
-            .header-nav { display: none; flex-direction: column; width: 100%; background-color: var(--secondary); padding: 1rem 0; border-top: 1px solid #334155; gap: 1rem; }
-            .header-nav.active { display: flex; }
-            .search-box { width: 100%; justify-content: center; }
-            .search-input { width: 90%; }
-            .search-input:focus { width: 95%; }
-            .search-results-dropdown { width: 90%; left: 5%; right: 5%; }
-        }
-
-        /* ===== Experiencia visual renovada PCF ===== */
+        /* ===== Experiencia visual renovada PCF e información de imagen ===== */
         html { scroll-behavior: smooth; }
         body { overflow-x: hidden; }
         header { padding: .85rem max(1.25rem, calc((100vw - 1320px)/2)); box-shadow: 0 8px 28px rgba(7,25,55,.12); }
@@ -175,62 +156,116 @@
         .carrusel-fallback .fallback-icon { width:94px;height:94px;display:grid;place-items:center;border-radius:28px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);font-size:2.8rem;margin-bottom:1.2rem; }
         .carrusel-fallback h3 { font-size:clamp(1.35rem,2.4vw,2rem); margin-bottom:.55rem; }
         .carrusel-fallback p { color:#dbeafe; max-width:330px; }
-        .section-title-center { font-size:clamp(1.65rem,3vw,2.2rem); letter-spacing:-.6px; margin-bottom:.65rem; }
-        .section-intro { text-align:center;color:#64748b;max-width:680px;margin:0 auto 2rem; }
+
+        /* Estilos específicos de las secciones visuales de la imagen */
         .explora-section { margin:4.5rem 0 4rem; }
-        .explora-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:2rem; }
-        .explora-card { position:relative;min-height:210px;padding:1.6rem;border-radius:18px;background:white;border:1px solid #e4ebf3;box-shadow:0 8px 26px rgba(18,39,80,.055);text-decoration:none;color:inherit;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s; }
-        .explora-card:hover { transform:translateY(-6px);box-shadow:0 18px 36px rgba(18,39,80,.12);border-color:#8ac9e8; }
-        .explora-icon { width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:#eaf6fc;color:#0284c7;font-size:1.35rem;margin-bottom:1rem; }
+        .explora-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin-top:2rem; }
+        .explora-card { position:relative;min-height:210px;padding:1.8rem;border-radius:18px;background:white;border:1px solid #e4ebf3;box-shadow:0 8px 26px rgba(18,39,80,.04);text-decoration:none;color:inherit;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s; display: flex; flex-direction: column; }
+        .explora-card:hover { transform:translateY(-6px);box-shadow:0 18px 36px rgba(18,39,80,.1);border-color:#8ac9e8; }
+        .explora-icon { width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#eaf6fc;color:#0284c7;font-size:1.35rem;margin-bottom:1.2rem; }
         .explora-card:nth-child(2) .explora-icon { background:#fff1e8;color:#f97316; }
         .explora-card:nth-child(3) .explora-icon { background:#edf1fa;color:#122750; }
-        .explora-card h3 { font-size:1.12rem;color:#122750;margin-bottom:.45rem; }
-        .explora-card p { color:#64748b;font-size:.94rem; }
+        .explora-card h3 { font-size:1.15rem;color:#122750;margin-bottom:.45rem; font-weight: 700; }
+        .explora-card p { color:#64748b;font-size:.92rem; line-height: 1.5; margin-bottom: 1rem; }
         .explora-card .card-arrow { position:absolute;right:1.4rem;bottom:1.25rem;color:#0284c7;font-size:1.1rem; }
-        .beneficios-section { margin:4.5rem 0;padding:clamp(1.5rem,4vw,3rem);border-radius:22px;background:#122750;color:white;position:relative;overflow:hidden; }
+
+        .beneficios-section { margin:4.5rem 0;padding:clamp(2rem,4vw,3.5rem);border-radius:22px;background:#122750;color:white;position:relative;overflow:hidden; }
         .beneficios-section::after { content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.1);border-radius:50%;right:-120px;top:-170px;box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 70px rgba(255,255,255,.02); }
         .beneficios-section .section-title-center { color:white; }
         .beneficios-section .section-title-center::after { background:#f97316; }
-        .beneficios-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:2rem;position:relative;z-index:1; }
-        .beneficio { padding:1.1rem;text-align:center;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);border-radius:15px; }
+        .beneficios-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem;margin-top:2.5rem;position:relative;z-index:1; }
+        .beneficio { padding:1.5rem 1.2rem;text-align:center;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.05);border-radius:15px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 160px; }
         .beneficio i { font-size:1.55rem;color:#fda66e;margin-bottom:.8rem; }
-        .beneficio h3 { font-size:1rem;margin-bottom:.35rem; }
-        .beneficio p { color:#cbd5e1;font-size:.86rem; }
+        .beneficio h3 { font-size:1rem;margin-bottom:.45rem; font-weight: 700; }
+        .beneficio p { color:#cbd5e1;font-size:.84rem; line-height: 1.4; }
+
         .pasos-section { margin:4.5rem 0; }
-        .pasos-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem;margin-top:2rem; }
-        .paso { background:white;border:1px solid #e5edf5;border-radius:16px;padding:1.5rem; }
-        .paso-num { display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#fff0e6;color:#ea580c;font-weight:800;margin-bottom:1rem; }
-        .paso h3 { color:#122750;margin-bottom:.4rem;font-size:1.08rem; }
-        .paso p { color:#64748b;font-size:.92rem; }
+        .pasos-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin-top:2rem; }
+        .paso { background:white;border:1px solid #e5edf5;border-radius:16px;padding:1.8rem 1.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+        .paso-num { display:inline-grid;place-items:center;width:36px;height:36px;border-radius:8px;background:#fff0e6;color:#ea580c;font-weight:800;margin-bottom:1.2rem; font-size: 0.95rem; }
+        .paso h3 { color:#122750;margin-bottom:.5rem;font-size:1.1rem; font-weight: 700; }
+        .paso p { color:#64748b;font-size:.92rem; line-height: 1.5; }
+
         .faq-section { max-width:900px;margin:4.5rem auto; }
         .faq-list { display:grid;gap:.8rem;margin-top:1.7rem; }
-        .faq-list details { background:white;border:1px solid #e2e8f0;border-radius:12px;padding:1rem 1.2rem; }
-        .faq-list summary { cursor:pointer;font-weight:700;color:#122750;list-style:none;display:flex;justify-content:space-between;gap:1rem; }
+        .faq-list details { background:white;border:1px solid #e2e8f0;border-radius:12px;padding:1rem 1.4rem; transition: all 0.2s; }
+        .faq-list details[open] { border-color: var(--primary); }
+        .faq-list summary { cursor:pointer;font-weight:700;color:#122750;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem; }
         .faq-list summary::-webkit-details-marker { display:none; }
-        .faq-list summary::after { content:'+';color:#f97316;font-size:1.3rem;line-height:1; }
+        .faq-list summary::after { content:'+';color:#f97316;font-size:1.4rem;line-height:1; font-weight: bold; }
         .faq-list details[open] summary::after { content:'−'; }
-        .faq-list details p { color:#64748b;padding-top:.8rem;font-size:.94rem; }
-        .cta-final { text-align:center;padding:2.5rem 1.5rem;margin:4rem 0 1rem;background:linear-gradient(120deg,#eaf6fc,#fff5ed);border:1px solid #e2edf5;border-radius:20px; }
-        .cta-final h2 { color:#122750;font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:.55rem; }
-        .cta-final p { color:#64748b;margin-bottom:1.3rem; }
-        .cta-final a { display:inline-flex;align-items:center;gap:.55rem;background:#f97316;color:white;text-decoration:none;font-weight:800;padding:.85rem 1.4rem;border-radius:9px;transition:transform .2s,background .2s; }
+        .faq-list details p { color:#64748b;padding-top:.8rem;font-size:.94rem; line-height: 1.5; }
+
+        .cta-final { text-align:center;padding:3rem 2rem;margin:4rem 0;background:linear-gradient(120deg,#eaf6fc,#fff5ed);border:1px solid #e2edf5;border-radius:20px; display: flex; flex-direction: column; align-items: center; }
+        .cta-final h2 { color:#122750;font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:.55rem; font-weight: 800; }
+        .cta-final p { color:#64748b;margin-bottom:1.5rem; max-width: 600px; font-size: 1rem; }
+        .cta-final a { display:inline-flex;align-items:center;gap:.6rem;background:#f97316;color:white;text-decoration:none;font-weight:800;padding:.85rem 1.6rem;border-radius:50px;transition:transform .2s,background .2s; font-size: 0.95rem; box-shadow: 0 4px 12px rgba(249,115,22,0.25); }
         .cta-final a:hover { background:#ea580c;transform:translateY(-2px); }
-        .oferta-card { border-radius:16px;box-shadow:0 8px 25px rgba(18,39,80,.06); }
-        .oferta-card img { height:190px; }
-        .oferta-content { text-align:left;padding:1.25rem; }
-        .oferta-content h3 { line-height:1.35; }
+
         .empty-courses { grid-column:1/-1;background:white;border:1px dashed #cbd5e1;border-radius:16px;padding:2.2rem;text-align:center; }
         .empty-courses i { font-size:2rem;color:#0284c7;margin-bottom:.7rem; }
         .empty-courses h3 { color:#122750;margin-bottom:.4rem; }
         .empty-courses p { color:#64748b;margin-bottom:1rem; }
         .empty-courses a { display:inline-block;background:#122750;color:white;text-decoration:none;padding:.65rem 1.1rem;border-radius:30px;font-weight:700; }
-        .footer-box iframe { max-width:100%; }
-        .footer-box p { line-height:1.7; }
+
+        footer { background-color: var(--secondary); color: #cbd5e1; padding: 3rem 1rem 1.5rem 1rem; margin-top: 4rem; border-top: 4px solid var(--primary); }
+        .footer-content { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; text-align: left; font-size: 0.95rem; }
+        .footer-box h4 { color: white; font-size: 1.2rem; margin-bottom: 1rem; border-bottom: 2px solid var(--primary); padding-bottom: 5px; display: inline-block; }
+        .footer-box p { margin-bottom: 0.5rem; color: #94a3b8; }
+        .footer-box i { color: var(--primary); margin-right: 8px; }
+        .footer-bottom { text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #334155; font-size: 0.85rem; color: #64748b; }
+        .buttons-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
+        .btn-contacto { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; color: white; text-decoration: none; border-radius: 50px; font-weight: bold; }
+        .btn-dinamico { background-color: #475569; }
+
+        #loadingOverlay { position: fixed; top:0; left:0; width:100%; height:100%; background: white; z-index: 9999; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; font-weight: bold; color: var(--primary); }
+
         .reveal { opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease; }
         .reveal.visible { opacity:1;transform:translateY(0); }
-        @media (max-width:900px) { .explora-grid{grid-template-columns:1fr 1fr}.beneficios-grid{grid-template-columns:1fr 1fr}.hero-content h1{font-size:2.35rem} }
-        @media (max-width:620px) { header{padding:.75rem 1rem}.container{padding:0 1rem;margin:1.2rem auto}.hero-section{gap:1.35rem;padding:1.25rem;border-radius:14px;margin-bottom:3rem}.hero-content h1{font-size:2rem;letter-spacing:-.8px}.hero-content p{font-size:1rem;margin-bottom:1.3rem}.hero-buttons{display:grid;grid-template-columns:1fr}.hero-features{gap:.55rem;padding-top:1rem}.hero-feature-item{font-size:.76rem}.carrusel-container{height:260px}.explora-grid,.pasos-grid{grid-template-columns:1fr}.explora-card{min-height:175px}.beneficios-grid{grid-template-columns:1fr 1fr}.beneficios-section{margin:3rem 0;padding:1.4rem 1rem}.beneficio{padding:.9rem .6rem}.beneficio h3{font-size:.9rem}.beneficio p{font-size:.78rem}.section-title-center{font-size:1.55rem}.ofertas-grid{grid-template-columns:1fr}.oferta-card img{height:205px}.faq-section,.pasos-section,.explora-section{margin:3rem 0}.cta-final{margin:3rem 0;padding:1.8rem 1rem}.footer-content{grid-template-columns:1fr} }
-        @media (prefers-reduced-motion: reduce) { html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important} }
+
+        @media (max-width: 900px) {
+            .explora-grid { grid-template-columns: 1fr 1fr; }
+            .beneficios-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 868px) {
+            .hero-section { grid-template-columns: 1fr; padding: 1.5rem; }
+            .menu-toggle { display: block; }
+            .header-nav { display: none; flex-direction: column; width: 100%; background-color: var(--secondary); padding: 1rem 0; border-top: 1px solid #334155; gap: 1rem; }
+            .header-nav.active { display: flex; }
+            .search-box { width: 100%; justify-content: center; }
+            .search-input { width: 90%; }
+            .search-input:focus { width: 95%; }
+            .search-results-dropdown { width: 90%; left: 5%; right: 5%; }
+        }
+        @media (max-width: 620px) {
+            header { padding:.75rem 1rem; }
+            .container { padding:0 1rem; margin:1.2rem auto; }
+            .hero-section { gap:1.35rem; padding:1.25rem; border-radius:14px; margin-bottom:3rem; }
+            .hero-content h1 { font-size:2rem; letter-spacing:-.8px; }
+            .hero-content p { font-size:1rem; margin-bottom:1.3rem; }
+            .hero-buttons { display:grid; grid-template-columns:1fr; }
+            .hero-features { gap:.55rem; padding-top:1rem; }
+            .hero-feature-item { font-size:.76rem; }
+            .carrusel-container { height:260px; }
+            .explora-grid, .pasos-grid { grid-template-columns:1fr; }
+            .explora-card { min-height:175px; }
+            .beneficios-grid { grid-template-columns:1fr 1fr; }
+            .beneficios-section { margin:3rem 0; padding:1.4rem 1rem; }
+            .beneficio { padding:.9rem .6rem; min-height: 130px; }
+            .beneficio h3 { font-size:.9rem; }
+            .beneficio p { font-size:.78rem; }
+            .section-title-center { font-size:1.55rem; }
+            .ofertas-grid { grid-template-columns:1fr; }
+            .oferta-card img { height:205px; }
+            .faq-section, .pasos-section, .explora-section { margin:3rem 0; }
+            .cta-final { margin:3rem 0; padding:1.8rem 1rem; }
+            .footer-content { grid-template-columns:1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior:auto; }
+            .reveal { opacity:1; transform:none; transition:none; }
+            *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; }
+        }
     </style>
 </head>
 <body>
@@ -281,6 +316,7 @@
             </div>
         </div>
 
+        <!-- SECCIÓN: Encuentra la capacitación que necesitas -->
         <section class="explora-section reveal" aria-labelledby="exploraTitulo">
             <h2 class="section-title-center" id="exploraTitulo">Encuentra la capacitación que necesitas</h2>
             <p class="section-intro">Explora nuestras opciones de formación y descubre cómo seguir desarrollando tus habilidades.</p>
@@ -306,43 +342,85 @@
             </div>
         </section>
 
+        <!-- SECCIÓN: Aprender abre nuevas oportunidades -->
         <section class="beneficios-section reveal" aria-labelledby="beneficiosTitulo">
             <h2 class="section-title-center" id="beneficiosTitulo">Aprender abre nuevas oportunidades</h2>
             <p class="section-intro" style="color:#cbd5e1">En Punto Clave Formación buscamos que cada capacitación aporte a tu desarrollo.</p>
             <div class="beneficios-grid">
-                <article class="beneficio"><i class="fa-solid fa-chalkboard-user"></i><h3>Instructores especializados</h3><p>Aprende con orientación y experiencia profesional.</p></article>
-                <article class="beneficio"><i class="fa-solid fa-screwdriver-wrench"></i><h3>Enfoque práctico</h3><p>Conocimientos que puedes llevar a tu entorno laboral.</p></article>
-                <article class="beneficio"><i class="fa-solid fa-building"></i><h3>Personas y empresas</h3><p>Opciones de capacitación para distintos objetivos.</p></article>
-                <article class="beneficio"><i class="fa-solid fa-award"></i><h3>Constancia</h3><p>Consulta los requisitos de participación de cada curso.</p></article>
+                <article class="beneficio">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <h3>Instructores especializados</h3>
+                    <p>Aprende con orientación y experiencia profesional.</p>
+                </article>
+                <article class="beneficio">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                    <h3>Enfoque práctico</h3>
+                    <p>Conocimientos que puedes llevar a tu entorno laboral.</p>
+                </article>
+                <article class="beneficio">
+                    <i class="fa-solid fa-building"></i>
+                    <h3>Personas y empresas</h3>
+                    <p>Opciones de capacitación para distintos objetivos.</p>
+                </article>
+                <article class="beneficio">
+                    <i class="fa-solid fa-award"></i>
+                    <h3>Constancia</h3>
+                    <p>Consulta los requisitos de participación de cada curso.</p>
+                </article>
             </div>
         </section>
 
+        <!-- SECCIÓN: Comienza en solo tres pasos -->
         <section class="pasos-section reveal" aria-labelledby="pasosTitulo">
             <h2 class="section-title-center" id="pasosTitulo">Comienza en solo tres pasos</h2>
             <p class="section-intro">Hacer espacio para aprender puede ser más sencillo de lo que imaginas.</p>
             <div class="pasos-grid">
-                <article class="paso"><span class="paso-num">01</span><h3>Explora</h3><p>Revisa los cursos disponibles y encuentra el tema que se adapta a tus metas.</p></article>
-                <article class="paso"><span class="paso-num">02</span><h3>Solicita información</h3><p>Consulta fechas, horarios, modalidad e inversión de la capacitación.</p></article>
-                <article class="paso"><span class="paso-num">03</span><h3>Inscríbete</h3><p>Recibe orientación para completar tu registro y prepararte para comenzar.</p></article>
+                <article class="paso">
+                    <span class="paso-num">01</span>
+                    <h3>Explora</h3>
+                    <p>Revisa los cursos disponibles y encuentra el tema que se adapta a tus metas.</p>
+                </article>
+                <article class="paso">
+                    <span class="paso-num">02</span>
+                    <h3>Solicita información</h3>
+                    <p>Consulta fechas, horarios, modalidad e inversión de la capacitación.</p>
+                </article>
+                <article class="paso">
+                    <span class="paso-num">03</span>
+                    <h3>Inscríbete</h3>
+                    <p>Recibe orientación para completar tu registro y prepararte para comenzar.</p>
+                </article>
             </div>
         </section>
 
+        <!-- SECCIÓN: ¿Tienes dudas? -->
         <section class="faq-section reveal" aria-labelledby="faqTitulo">
             <h2 class="section-title-center" id="faqTitulo">¿Tienes dudas?</h2>
             <p class="section-intro">Aquí puedes encontrar una primera orientación. Si necesitas más información, contáctanos.</p>
             <div class="faq-list">
-                <details><summary>¿Cómo puedo conocer los próximos cursos?</summary><p>Visita la sección de Cursos o consulta el Catálogo de cursos desde el menú principal.</p></details>
-                <details><summary>¿Puedo solicitar capacitación para mi empresa?</summary><p>Sí. Utiliza el botón de capacitación empresarial o nuestros datos de contacto para compartirnos tus necesidades.</p></details>
-                <details><summary>¿Dónde consulto fechas, horarios y costos?</summary><p>Entra a la información de cada curso para revisar sus detalles o solicita información directamente a nuestro equipo.</p></details>
+                <details>
+                    <summary>¿Cómo puedo conocer los próximos cursos?</summary>
+                    <p>Visita la sección de Cursos o consulta el Catálogo de cursos desde el menú principal.</p>
+                </details>
+                <details>
+                    <summary>¿Puedo solicitar capacitación para mi empresa?</summary>
+                    <p>Sí. Utiliza el botón de capacitación empresarial o nuestros datos de contacto para compartirnos tus necesidades.</p>
+                </details>
+                <details>
+                    <summary>¿Dónde consulto fechas, horarios y costos?</summary>
+                    <p>Entra a la información de cada curso para revisar sus detalles o solicita información directamente a nuestro equipo.</p>
+                </details>
             </div>
         </section>
 
+        <!-- SECCIÓN: CTA Final -->
         <section class="cta-final reveal">
             <h2>Tu siguiente aprendizaje comienza aquí</h2>
             <p>Conoce nuestras opciones de capacitación o solicita información para tu empresa.</p>
             <a href="#contacto"><i class="fa-solid fa-comments"></i> Quiero más información</a>
         </section>
 
+        <!-- SECCIÓN: Próximos Cursos -->
         <h2 class="section-title-center" id="secServicios">Explora nuestros próximos cursos</h2>
         <div class="carpetas-container" id="carpetasBarra"></div>
         <div class="ofertas-grid" id="ofertasContainer"></div>
@@ -650,8 +728,9 @@
         } finally {
             document.getElementById('loadingOverlay').style.display = 'none';
             inicializarInputs();
-            await actualizarWeb(false);
+            renderizarVista();
             configurarBuscador();
+            actualizarIndicadorEspacio();
         }
     }
 
@@ -722,8 +801,8 @@
         ofertasFiltradas.slice(0, 4).forEach(o => {
             const card = document.createElement('div'); card.className = 'oferta-card'; card.style.cursor = 'pointer';
             const imgSrc = o.img || 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23cbd5e1"/><text x="50%" y="50%" fill="%2394a3b8" dominant-baseline="middle" text-anchor="middle">Sin Imagen</text></svg>';
-            const fechaHtml = (o.datosCurso && o.datosCurso.fechas) ? `<p style="font-size: 0.85rem; color: var(--accent-orange); font-weight: bold; margin-top: 0.5rem;"><i class="fa-regular fa-calendar"></i> ${o.datosCurso.fechas}</p>` : '';
-            card.innerHTML = `<img src="${imgSrc}" alt="${o.titulo}"><div class="oferta-content"><div><h3 style="margin: 0; font-size: 1.05rem; color: var(--texto-titulos); font-weight: 600;">${o.titulo}</h3>${fechaHtml}<p style="font-size: 0.85rem; color: #64748b; margin-top: 0.5rem; text-align: left; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${o.descripcion || ''}</p></div><button class="btn-eliminar">Borrar</button></div>`;
+            const fechaHtml = (o.datosCurso && o.datosCurso.fechas) ? `<div class="oferta-fecha"><i class="fa-regular fa-calendar"></i> ${o.datosCurso.fechas}</div>` : '';
+            card.innerHTML = `<img src="${imgSrc}" alt="${o.titulo}"><div class="oferta-content"><div><h3 style="margin: 0; font-size: 1.05rem; color: var(--texto-titulos); font-weight: 700;">${o.titulo}</h3>${fechaHtml}<p class="oferta-desc" style="margin-top: 0.5rem; text-align: left; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${o.descripcion || ''}</p></div><button class="btn-eliminar">Borrar</button></div>`;
             card.addEventListener('click', (e) => { if (e.target.closest('.btn-eliminar')) return; window.location.href = `detalle.html?id=${o.id}${esAdmin ? '&modo=editar' : ''}`; });
             card.querySelector('.btn-eliminar').addEventListener('click', (e) => { e.stopPropagation(); eliminarOferta(o.id); });
             ofertasContainer.appendChild(card);
@@ -731,7 +810,7 @@
         if (verMasContainer) verMasContainer.style.display = ofertasFiltradas.length > 4 ? 'block' : 'none';
     }
 
-    function pintarDOM() {
+    function renderizarVista() {
         document.getElementById('nombreEmpresaView').innerText = window.db.nombre;
         document.getElementById('footerNombre').innerText = window.db.nombre;
         document.getElementById('heroTituloView').innerText = window.db.heroTitulo;
@@ -759,10 +838,11 @@
                     const respaldo = [...window.db.carrusel];
                     window.db.carrusel.splice(idx, 1);
                     slideIndex = 0;
-                    const ok = await actualizarWeb(true);
+                    renderizarVista();
+                    const ok = await guardarDatos();
                     if (!ok && auth.currentUser) {
                         window.db.carrusel = respaldo;
-                        pintarDOM();
+                        renderizarVista();
                     }
                 });
             });
@@ -790,12 +870,6 @@
         actualizarIndicadorEspacio();
     }
 
-    async function actualizarWeb(persistir = true) {
-        pintarDOM();
-        if (!persistir) return true;
-        return await guardarDatos();
-    }
-
     document.getElementById('btnNavCursos').addEventListener('click', (e) => { e.preventDefault(); window.location.href = `cursos.html${urlAdminParam}`; });
     document.getElementById('btnExplorarCursos').addEventListener('click', () => document.getElementById('secServicios').scrollIntoView({ behavior: 'smooth' }));
 
@@ -809,12 +883,6 @@
     window.cambiarSlide = function(direccion) { slideIndex += direccion; mostrarSlide(slideIndex); iniciarAutoCarrusel(); }
     function iniciarAutoCarrusel() { clearInterval(carruselInterval); carruselInterval = setInterval(() => { slideIndex++; mostrarSlide(slideIndex); }, 4000); }
 
-    /**
-     * Optimiza una imagen manteniendo alta nitidez:
-     * - Escala solo si excede maxWidth (nunca amplia).
-     * - Prefiere WebP en alta calidad (0.90) y cae a JPEG (0.90) si el navegador no soporta WebP.
-     * - Si supera maxDataUrlBytes, reduce ligeramente calidad/dimensión hasta caber.
-     */
     function prepararImagenAltaCalidad(file, { maxWidth = 1000, initialQuality = 0.9, maxDataUrlBytes = 280000 }, callback) {
         const reader = new FileReader();
         reader.onload = function (event) {
@@ -873,17 +941,20 @@
     document.getElementById('inputNombre').addEventListener('change', async (e) => {
         const prev = window.db.nombre;
         window.db.nombre = e.target.value;
-        if (!(await actualizarWeb(true)) && auth.currentUser) { window.db.nombre = prev; pintarDOM(); }
+        renderizarVista();
+        if (!(await guardarDatos()) && auth.currentUser) { window.db.nombre = prev; renderizarVista(); }
     });
     document.getElementById('inputHeroTitulo').addEventListener('change', async (e) => {
         const prev = window.db.heroTitulo;
         window.db.heroTitulo = e.target.value;
-        if (!(await actualizarWeb(true)) && auth.currentUser) { window.db.heroTitulo = prev; pintarDOM(); }
+        renderizarVista();
+        if (!(await guardarDatos()) && auth.currentUser) { window.db.heroTitulo = prev; renderizarVista(); }
     });
     document.getElementById('inputHeroSubtitulo').addEventListener('change', async (e) => {
         const prev = window.db.heroSubtitulo;
         window.db.heroSubtitulo = e.target.value;
-        if (!(await actualizarWeb(true)) && auth.currentUser) { window.db.heroSubtitulo = prev; pintarDOM(); }
+        renderizarVista();
+        if (!(await guardarDatos()) && auth.currentUser) { window.db.heroSubtitulo = prev; renderizarVista(); }
     });
     document.getElementById('inputEmail').addEventListener('change', (e) => { window.db.email = e.target.value; guardarDatos(); });
     document.getElementById('inputTel').addEventListener('change', (e) => { window.db.tel = e.target.value; guardarDatos(); });
@@ -894,7 +965,8 @@
             prepararImagenAltaCalidad(e.target.files[0], { maxWidth: 600, initialQuality: 0.92, maxDataUrlBytes: 120000 }, async (imgData) => {
                 const prev = window.db.logo;
                 window.db.logo = imgData;
-                if (!(await actualizarWeb(true)) && auth.currentUser) { window.db.logo = prev; pintarDOM(); }
+                renderizarVista();
+                if (!(await guardarDatos()) && auth.currentUser) { window.db.logo = prev; renderizarVista(); }
             });
         }
     });
@@ -903,9 +975,10 @@
         if (e.target.files[0]) {
             prepararImagenAltaCalidad(e.target.files[0], { maxWidth: 1200, initialQuality: 0.9, maxDataUrlBytes: 240000 }, async (imgData) => {
                 window.db.carrusel.push(imgData);
-                if (!(await actualizarWeb(true)) && auth.currentUser) {
+                renderizarVista();
+                if (!(await guardarDatos()) && auth.currentUser) {
                     window.db.carrusel.pop();
-                    pintarDOM();
+                    renderizarVista();
                 }
                 e.target.value = '';
             });
@@ -954,10 +1027,11 @@
         window.db.ofertas.push(nuevaOferta);
         ofertaImgData = "";
         document.getElementById('ofertaForm').reset();
-        const guardado = await actualizarWeb(true);
+        renderizarVista();
+        const guardado = await guardarDatos();
         if (!guardado && auth.currentUser) {
             window.db.ofertas.pop();
-            pintarDOM();
+            renderizarVista();
         }
     });
 
@@ -971,9 +1045,10 @@
         };
         window.db.enlacesVecinos.push(nuevoEnlace);
         document.getElementById('enlaceForm').reset();
-        if (!(await actualizarWeb(true)) && auth.currentUser) {
+        renderizarVista();
+        if (!(await guardarDatos()) && auth.currentUser) {
             window.db.enlacesVecinos.pop();
-            pintarDOM();
+            renderizarVista();
         }
     });
 
@@ -981,9 +1056,10 @@
         if (confirm('¿Eliminar elemento?')) {
             const respaldo = [...window.db.ofertas];
             window.db.ofertas = window.db.ofertas.filter(o => o.id !== id);
-            if (!(await actualizarWeb(true)) && auth.currentUser) {
+            renderizarVista();
+            if (!(await guardarDatos()) && auth.currentUser) {
                 window.db.ofertas = respaldo;
-                pintarDOM();
+                renderizarVista();
             }
         }
     }
@@ -991,9 +1067,10 @@
     async function eliminarEnlace(id) {
         const respaldo = [...window.db.enlacesVecinos];
         window.db.enlacesVecinos = window.db.enlacesVecinos.filter(l => l.id !== id);
-        if (!(await actualizarWeb(true)) && auth.currentUser) {
+        renderizarVista();
+        if (!(await guardarDatos()) && auth.currentUser) {
             window.db.enlacesVecinos = respaldo;
-            pintarDOM();
+            renderizarVista();
         }
     }
 
