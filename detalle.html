@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conoce los detalles, temario, fechas, modalidad e inversión de nuestras capacitaciones en Punto Clave Formación.">
     <title>Detalle - Punto Clave Formación</title>
-   
-	<!-- Google tag (gtag.js) -->
+
+    <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18487744424"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -13,8 +14,8 @@
       gtag('js', new Date());
       gtag('config', 'AW-18487744424');
     </script>
-   <!-- Google tag (gtag.js) -->
-	<link rel="icon" href="favicon.png" type="image/png">
+    <!-- Google tag (gtag.js) -->
+    <link rel="icon" href="favicon.png" type="image/png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -22,23 +23,39 @@
             --primary-dark: #0369a1;
             --accent-orange: #f97316;
             --secondary: #122750;
-            --light: #f8fafc; 
+            --light: #f8fafc;
             --texto-titulos: #0f172a;
             --texto-parrafos: #475569;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--light); color: var(--texto-titulos); line-height: 1.6; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--light); color: var(--texto-titulos); line-height: 1.6; overflow-x: hidden; }
 
-        header { background-color: var(--secondary); color: white; padding: 0.8rem 2rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 4px solid var(--primary); position: sticky; top: 0; z-index: 1000; flex-wrap: wrap; gap: 0.8rem; }
-        .header-logo { display: flex; align-items: center; max-height: 50px; }
-        .header-logo img { max-height: 45px; object-fit: contain; }
+        header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.85rem max(1.25rem, calc((100vw - 1320px)/2));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 4px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            box-shadow: 0 8px 28px rgba(7,25,55,.12);
+        }
+
+        .header-logo { display: flex; align-items: center; max-height: 52px; }
+        .header-logo img { max-height: 52px; object-fit: contain; }
         .header-logo-text { font-size: 1.4rem; font-weight: bold; color: white; text-decoration: none; white-space: nowrap; }
 
         .menu-toggle { display: none; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
         .header-nav { display: flex; gap: 1.5rem; align-items: center; transition: all 0.3s ease-in-out; }
         .header-nav a { color: #cbd5e1; text-decoration: none; font-weight: 600; font-size: 1rem; transition: color 0.2s ease; white-space: nowrap; }
-        .header-nav a:hover { color: white; border-bottom: 2px solid var(--accent-orange); padding-bottom: 2px; }
+        .header-nav a:hover, .header-nav a.active { color: white; border-bottom: 2px solid var(--accent-orange); padding-bottom: 2px; }
 
         .search-box { position: relative; display: flex; align-items: center; }
         .search-input { padding: 0.4rem 0.8rem 0.4rem 2rem; border-radius: 20px; border: 1px solid #cbd5e1; outline: none; font-size: 0.9rem; width: 170px; transition: width 0.3s ease; background-color: #ffffff; color: var(--texto-titulos); }
@@ -52,43 +69,65 @@
         .btn-cotizar { background-color: var(--accent-orange); color: white; padding: 0.6rem 1.4rem; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 0.95rem; transition: background 0.2s ease; white-space: nowrap; }
         .btn-cotizar:hover { background-color: #ea580c; }
 
-        .container { max-width: 1000px; margin: 2.5rem auto; padding: 0 1.5rem; }
-        .btn-volver { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--secondary); text-decoration: none; font-weight: bold; margin-bottom: 1.5rem; transition: color 0.2s; }
-        .btn-volver:hover { color: var(--primary); }
+        .container { max-width: 1120px; margin: 2.25rem auto; padding: 0 1.5rem; }
+        .btn-volver { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--secondary); text-decoration: none; font-weight: 700; margin-bottom: 1.5rem; transition: color 0.2s, transform 0.2s; }
+        .btn-volver:hover { color: var(--primary); transform: translateX(-3px); }
 
-        .detalle-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
-        .detalle-img-container { width: 100%; height: 380px; background-color: #cbd5e1; position: relative; }
+        .detalle-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 18px 55px rgba(18,39,80,.07);
+            border: 1px solid #e8eef6;
+        }
+        .detalle-img-container { width: 100%; height: clamp(240px, 34vw, 390px); background: linear-gradient(145deg, #122750, #075985); position: relative; overflow: hidden; }
         .detalle-img-container img { width: 100%; height: 100%; object-fit: cover; }
-        .detalle-body { padding: 2.5rem; }
-        .badge-carpeta { display: inline-block; background: #e0f2fe; color: var(--primary-dark); padding: 0.3rem 0.8rem; border-radius: 50px; font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem; text-transform: uppercase; }
-        .detalle-titulo { font-size: 2.0rem; color: var(--secondary); margin-bottom: 1rem; font-weight: 800; }
-        .detalle-descripcion { font-size: 1rem; color: var(--texto-parrafos); margin-bottom: 1.8rem; line-height: 1.5; }
+        .detalle-body { padding: clamp(1.4rem, 4vw, 2.75rem); }
+        .badge-carpeta { display: inline-block; background: #eaf6fc; color: var(--primary-dark); padding: 0.35rem 0.9rem; border-radius: 50px; font-size: 0.82rem; font-weight: 700; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.4px; }
+        .detalle-titulo { font-size: clamp(1.75rem, 3.4vw, 2.35rem); color: var(--secondary); margin-bottom: 1.1rem; font-weight: 800; letter-spacing: -0.6px; line-height: 1.2; }
+        .detalle-descripcion { font-size: 1rem; color: var(--texto-parrafos); margin-bottom: 1.8rem; line-height: 1.65; }
         .detalle-descripcion p { margin-bottom: 1rem; }
         .detalle-descripcion ul, .detalle-descripcion ol { margin-left: 1.5rem; margin-bottom: 1rem; }
         .detalle-descripcion li { margin-bottom: 0.4rem; color: var(--texto-parrafos); }
         .detalle-descripcion strong, .detalle-descripcion b { color: var(--secondary); font-weight: 700; }
 
-        .contacto-box { background: #f8fafc; border: 2px dashed #cbd5e1; padding: 1.5rem; border-radius: 12px; margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-        .contacto-box p { font-weight: 600; color: var(--secondary); }
+        .contacto-box {
+            background: linear-gradient(120deg, #eaf6fc, #fff5ed);
+            border: 1px solid #dcebf7;
+            padding: 1.5rem 1.75rem;
+            border-radius: 16px;
+            margin-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .contacto-box p { font-weight: 700; color: var(--secondary); font-size: 1.02rem; }
 
-        .editor-admin-box { display: none; background: #f1f5f9; padding: 1.5rem; border-radius: 12px; margin-top: 2rem; border: 2px dashed var(--primary); }
+        .editor-admin-box { display: none; background: #f1f5f9; padding: 1.75rem; border-radius: 14px; margin-top: 2rem; border: 2px dashed var(--primary); }
         .form-group { margin-bottom: 1rem; }
         .form-group label { display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.3rem; color: #1e293b; }
-        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px; }
-        .btn-guardar { background: var(--primary); color: white; border: none; padding: 0.7rem 1.5rem; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px; width: 100%;}
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 0.55rem 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px; background: white; }
+        .btn-guardar { background: var(--secondary); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; width: 100%; transition: background 0.2s ease, transform 0.2s ease; }
+        .btn-guardar:hover { background: var(--primary); transform: translateY(-2px); }
 
         footer { background-color: var(--secondary); color: #cbd5e1; padding: 3rem 1rem 1.5rem 1rem; margin-top: 4rem; border-top: 4px solid var(--primary); }
         .footer-content { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; text-align: left; font-size: 0.95rem; }
         .footer-box h4 { color: white; font-size: 1.2rem; margin-bottom: 1rem; border-bottom: 2px solid var(--primary); padding-bottom: 5px; display: inline-block; }
-        .footer-box p { margin-bottom: 0.5rem; color: #94a3b8; }
+        .footer-box p { margin-bottom: 0.5rem; color: #94a3b8; line-height: 1.7; }
         .footer-box i { color: var(--primary); margin-right: 8px; }
+        .footer-box iframe { max-width: 100%; }
         .footer-bottom { text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #334155; font-size: 0.85rem; color: #64748b; }
         .buttons-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
         .btn-contacto { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; color: white; text-decoration: none; border-radius: 50px; font-weight: bold; }
         .btn-dinamico { background-color: #475569; }
 
         #loadingOverlay { position: fixed; top:0; left:0; width:100%; height:100%; background: white; z-index: 9999; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; font-weight: bold; color: var(--primary); }
-        
+
+        .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
         @media (max-width: 868px) {
             .menu-toggle { display: block; }
             .header-nav { display: none; flex-direction: column; width: 100%; background-color: var(--secondary); padding: 1rem 0; border-top: 1px solid #334155; gap: 1rem; }
@@ -101,33 +140,48 @@
 
         /* ----- ESTILOS PARA EL DETALLE TIPO INFOGRAFÍA ----- */
         .curso-info-container { margin-top: 1rem; }
-        
-        .info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
-        .info-card { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem 0.5rem; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.02); transition: transform 0.2s ease, box-shadow 0.2s ease; }
-        .info-card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.05); }
-        .info-card i { font-size: 2rem; margin-bottom: 0.8rem; }
+
+        .info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+        .info-card { background: #f5f9fd; border: 1px solid #e4ebf3; border-radius: 16px; padding: 1.4rem 0.75rem; text-align: center; box-shadow: 0 8px 24px rgba(18,39,80,.04); transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+        .info-card:hover { transform: translateY(-5px); box-shadow: 0 16px 32px rgba(18,39,80,.09); border-color: #8ac9e8; }
+        .info-card i { font-size: 1.85rem; margin-bottom: 0.75rem; }
         .icon-blue { color: var(--secondary); }
-        .icon-green-bg { color: #10b981; background: #d1fae5; border-radius: 50%; width: 50px; height: 50px; display: inline-flex; justify-content: center; align-items: center; margin-bottom: 0.8rem; }
-        .info-card strong { display: block; color: var(--secondary); margin-bottom: 0.5rem; font-size: 0.95rem; text-transform: uppercase; }
-        .info-card p { font-size: 0.9rem; color: var(--texto-titulos); margin: 0; }
-        .card-inversion strong { color: #10b981; }
-        .card-inversion .precio { font-size: 1.4rem; font-weight: bold; color: #10b981; }
-        .card-inversion .iva { font-size: 0.8rem; font-weight: bold; color: var(--texto-parrafos); }
-        
-        .info-banner { background: #f8fafc; color: var(--secondary); text-align: center; padding: 1rem; border-radius: 8px; font-weight: 600; margin-bottom: 2.5rem; border: 1px solid #e2e8f0; display: flex; justify-content: center; align-items: center; gap: 0.5rem; }
-        .curso-detalles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+        .icon-green-bg { color: #10b981; background: #d1fae5; border-radius: 50%; width: 50px; height: 50px; display: inline-flex; justify-content: center; align-items: center; margin-bottom: 0.75rem; }
+        .info-card strong { display: block; color: var(--secondary); margin-bottom: 0.45rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.3px; }
+        .info-card p { font-size: 0.92rem; color: var(--texto-titulos); margin: 0; }
+        .card-inversion { background: #ffffff; border-color: #bbf7d0; }
+        .card-inversion strong { color: #059669; }
+        .card-inversion .precio { font-size: 1.35rem; font-weight: 800; color: #059669; }
+        .card-inversion .iva { font-size: 0.78rem; font-weight: 700; color: var(--texto-parrafos); margin-top: 0.2rem; }
+
+        .info-banner { background: #f0f9ff; color: var(--secondary); text-align: center; padding: 1rem 1.25rem; border-radius: 12px; font-weight: 600; margin-bottom: 2.5rem; border: 1px solid #bae6fd; display: flex; justify-content: center; align-items: center; gap: 0.6rem; }
+        .curso-detalles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
         @media (max-width: 768px) { .curso-detalles-grid { grid-template-columns: 1fr; gap: 2rem; } }
-        
-        .seccion-titulo { color: var(--secondary); font-size: 1.2rem; margin-bottom: 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; display: flex; align-items: center; gap: 0.8rem; font-weight: 800; }
-        .seccion-titulo i { font-size: 1.6rem; }
-        
+
+        .seccion-titulo { color: var(--secondary); font-size: 1.18rem; margin-bottom: 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.55rem; display: flex; align-items: center; gap: 0.75rem; font-weight: 800; }
+        .seccion-titulo i { font-size: 1.35rem; color: var(--accent-orange); }
+
         .lista-check { list-style: none !important; padding: 0 !important; margin: 0 !important; }
-        .lista-check li { display: flex; align-items: flex-start; gap: 0.8rem; margin-bottom: 1rem !important; font-size: 0.95rem; font-weight: 600; }
-        .lista-check li i { color: var(--secondary); font-size: 1.2rem; margin-top: 2px; }
-        
+        .lista-check li { display: flex; align-items: flex-start; gap: 0.8rem; margin-bottom: 0.95rem !important; font-size: 0.95rem; font-weight: 600; color: var(--texto-titulos); }
+        .lista-check li i { color: var(--primary); font-size: 1.15rem; margin-top: 3px; flex-shrink: 0; }
+
         .lista-temario { list-style: none !important; padding: 0 !important; margin: 0 !important; }
-        .lista-temario li { background: #f8fafc; margin-bottom: 0.5rem !important; padding: 0.8rem 1rem; border-radius: 6px; display: flex; align-items: center; gap: 1.5rem; font-size: 0.95rem; font-weight: 500; }
-        .lista-temario li span { background: #e0f2fe; color: var(--secondary); padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 800; font-size: 1.05rem; }
+        .lista-temario li { background: #f8fafc; border: 1px solid #e8eef6; margin-bottom: 0.6rem !important; padding: 0.8rem 1rem; border-radius: 10px; display: flex; align-items: center; gap: 1.1rem; font-size: 0.95rem; font-weight: 500; color: var(--texto-titulos); }
+        .lista-temario li span { background: #eaf6fc; color: var(--secondary); padding: 0.25rem 0.55rem; border-radius: 6px; font-weight: 800; font-size: 0.95rem; flex-shrink: 0; }
+
+        @media (max-width: 620px) {
+            header { padding: .75rem 1rem; }
+            .container { padding: 0 1rem; margin: 1.2rem auto; }
+            .detalle-card { border-radius: 14px; }
+            .contacto-box { padding: 1.2rem; border-radius: 14px; }
+            .footer-content { grid-template-columns: 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .reveal { opacity: 1; transform: none; transition: none; }
+            *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        }
     </style>
 </head>
 <body>
@@ -140,10 +194,10 @@
         </div>
         <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></button>
         <nav class="header-nav" id="headerNav">
-           <a id="btnNavInicio" href="index.html" class="active">Inicio</a>
-   		   <a id="btnNavCursos" href="cursos.html" target="_blank">Cursos</a>
-   		   <a id="btnNavCatalogo" href="catalogo.html">Catálogo de cursos</a>
-   		   <a id="btnNavNosotros" href="nosotros.html">Nosotros</a>
+            <a id="btnNavInicio" href="index.html">Inicio</a>
+            <a id="btnNavCursos" href="cursos.html">Cursos</a>
+            <a id="btnNavCatalogo" href="catalogo.html">Catálogo de cursos</a>
+            <a id="btnNavNosotros" href="nosotros.html">Nosotros</a>
             <div class="search-box">
                 <i class="fa-solid fa-magnifying-glass search-icon"></i>
                 <input type="text" id="searchInput" class="search-input" placeholder="Buscar curso...">
@@ -158,14 +212,14 @@
             <i class="fa-solid fa-arrow-left"></i> Volver a inicio
         </a>
 
-        <div class="detalle-card" id="detalleCard">
-            <div class="detalle-img-container">
+        <div class="detalle-card reveal" id="detalleCard">
+            <div class="detalle-img-container" id="detalleImgContainer">
                 <img id="detalleImg" src="" alt="Imagen de la capacitación">
             </div>
             <div class="detalle-body">
                 <span class="badge-carpeta" id="detalleCarpeta">Categoría</span>
                 <h1 class="detalle-titulo" id="detalleTitulo">Título de la oferta</h1>
-                
+
                 <!-- ID de la descripción donde inyectaremos HTML o Texto -->
                 <div class="detalle-descripcion" id="detalleTexto">Descripción completa...</div>
 
@@ -179,11 +233,11 @@
                 <!-- EDITOR ADMIN -->
                 <div class="editor-admin-box" id="editorAdmin">
                     <h3 style="margin-bottom: 1rem; color: var(--primary-dark);"><i class="fa-solid fa-pen-to-square"></i> Editar esta Oferta</h3>
-                    
+
                     <div class="form-group"><label>Título:</label><input type="text" id="editTitulo"></div>
                     <div class="form-group"><label>Categoría / Carpeta:</label><select id="editCarpeta"></select></div>
-                    
-                    <details style="margin-bottom: 1rem; background: #fff; padding: 1rem; border: 1px solid #cbd5e1; border-radius: 6px;" open>
+
+                    <details style="margin-bottom: 1rem; background: #fff; padding: 1rem; border: 1px solid #cbd5e1; border-radius: 8px;" open>
                         <summary style="font-weight:bold; cursor:pointer; color: var(--primary-dark);">📊 Editar Formato Infografía</summary>
                         <div style="margin-top: 15px;">
                             <div class="form-group"><label>Fechas:</label><input type="text" id="editFechas"></div>
@@ -205,11 +259,10 @@
     </div>
 
     <footer id="contacto">
-        <!-- (Aquí va el mismo footer de siempre sin cambios) -->
         <div class="footer-content">
             <div class="footer-box">
                 <h4>📍 Dónde Estamos</h4>
-                <p><i class="fa-solid fa-map-marker-alt"></i> Gral Pablo Quiroga 201, Hab Seattle, 45180,</p>
+                <p><i class="fa-solid fa-map-marker-alt"></i> Gral Pablo Quiroga 201, Hab Seattle, C.P 45180,</p>
                 <p style="margin-bottom: 10px;">Zapopan, Jal.</p>
                 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10463.634299083964!2d-103.41990379999994!3d20.619324799999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8428af59d114bd4d%3A0xe5e1900985aad461!2sCasa%20Monochrome%20!5e1!3m2!1ses-419!2smx!4v1783747707397!5m2!1ses-419!2smx" width="100%" height="150" style="border:0; border-radius: 8px;" loading="lazy"></iframe>
             </div>
@@ -217,8 +270,8 @@
             <div class="footer-box">
                 <h4>⏰ Horario de Atención</h4>
                 <p><i class="fa-solid fa-clock"></i> Lunes a Viernes: 10:30 - 17:30</p>
-	        </div>
- 	        <div class="footer-box">
+            </div>
+            <div class="footer-box">
                 <h4> Contactos</h4>
                 <p><i class="fa-solid fa-phone"></i> Tel: 33 1365 7617; 33 3106 0030</p>
                 <p><i class="fa-brands fa-whatsapp"></i> WhatsApp: 33 1365 7617; 33 3106 0030</p>
@@ -278,7 +331,26 @@
 
         document.getElementById('btnVolver').href = `index.html${urlAdminParam}`;
         document.getElementById('btnNavInicio').href = `index.html${urlAdminParam}`;
+        document.getElementById('btnNavCursos').href = `cursos.html${urlAdminParam}`;
         document.getElementById('btnNavCatalogo').href = `catalogo.html${urlAdminParam}`;
+        document.getElementById('btnNavNosotros').href = `nosotros.html${urlAdminParam}`;
+
+        function activarRevelado() {
+            const elementos = document.querySelectorAll('.reveal');
+            if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                elementos.forEach(el => el.classList.add('visible'));
+                return;
+            }
+            const observer = new IntersectionObserver((entradas, obs) => {
+                entradas.forEach(entrada => {
+                    if (entrada.isIntersecting) {
+                        entrada.target.classList.add('visible');
+                        obs.unobserve(entrada.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            elementos.forEach(el => observer.observe(el));
+        }
 
         async function cargarDetalle() {
             try {
@@ -286,41 +358,94 @@
                 const docSnap = await getDoc(docRef);
                 if (docSnap.exists()) {
                     datosDB = docSnap.data();
-                    ofertaActual = datosDB.ofertas.find(o => o.id === idOferta);
+                    ofertaActual = (datosDB.ofertas || []).find(o => Number(o.id) === idOferta);
                     if (ofertaActual) renderizarDetalle();
-                    else document.getElementById('detalleCard').innerHTML = `<div style="padding: 3rem; text-align: center;"><h2>Oferta no encontrada</h2><a href="index.html${urlAdminParam}" class="btn-volver">Volver</a></div>`;
+                    else document.getElementById('detalleCard').innerHTML = `<div style="padding: 3rem; text-align: center;"><h2>Oferta no encontrada</h2><br><a href="index.html${urlAdminParam}" class="btn-volver"><i class="fa-solid fa-arrow-left"></i> Volver a inicio</a></div>`;
                 }
-            } catch (e) { console.error("Error:", e); } 
-            finally { document.getElementById('loadingOverlay').style.display = 'none'; configurarBuscador(); }
+            } catch (e) { console.error("Error:", e); }
+            finally {
+                document.getElementById('loadingOverlay').style.display = 'none';
+                configurarBuscador();
+                activarRevelado();
+            }
         }
 
         function configurarBuscador() {
-            // (Lógica de buscador igual)
+            const searchInput = document.getElementById('searchInput');
+            const searchResults = document.getElementById('searchResults');
+            if (!searchInput || !searchResults) return;
+
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase().trim();
+                if (!query) {
+                    searchResults.style.display = 'none';
+                    return;
+                }
+
+                const resultados = (datosDB.ofertas || []).filter(o =>
+                    o.titulo.toLowerCase().includes(query) ||
+                    (o.descripcion && o.descripcion.toLowerCase().includes(query))
+                );
+
+                searchResults.innerHTML = '';
+
+                if (resultados.length === 0) {
+                    searchResults.innerHTML = `<div style="padding: 0.8rem; text-align: center; color: #94a3b8; font-size: 0.85rem;">No se encontraron cursos</div>`;
+                } else {
+                    resultados.forEach(o => {
+                        const item = document.createElement('a');
+                        item.className = 'search-result-item';
+                        item.href = `detalle.html?id=${o.id}${esAdmin ? '&modo=editar' : ''}`;
+
+                        const imgSrc = o.img || 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23cbd5e1"/><text x="50%" y="50%" fill="%2394a3b8" dominant-baseline="middle" text-anchor="middle">Curso</text></svg>';
+
+                        item.innerHTML = `
+                            <img src="${imgSrc}" alt="${o.titulo}">
+                            <div>
+                                <div style="font-weight: 600; font-size: 0.85rem; color: #0f172a;">${o.titulo}</div>
+                                <span style="font-size: 0.75rem; color: #0284c7; font-weight: bold;">${o.carpeta || 'Próximos Cursos'}</span>
+                            </div>
+                        `;
+                        searchResults.appendChild(item);
+                    });
+                }
+                searchResults.style.display = 'block';
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                    searchResults.style.display = 'none';
+                }
+            });
         }
 
         function renderizarDetalle() {
-            document.getElementById('nombreEmpresaView').innerText = datosDB.nombre || 'Punto Clave Formación';
-            document.getElementById('footerNombre').innerText = datosDB.nombre || 'Punto Clave Formación';
+            const nombreEmpresa = datosDB.nombre || 'Punto Clave Formación';
+            document.title = `${ofertaActual.titulo} - ${nombreEmpresa}`;
+            document.getElementById('nombreEmpresaView').innerText = nombreEmpresa;
+            document.getElementById('footerNombre').innerText = nombreEmpresa;
 
             const logoContainer = document.getElementById('headerLogoView');
             const logoHomeUrl = `index.html${urlAdminParam}`;
-            if(datosDB.logo) logoContainer.innerHTML = `<a href="${logoHomeUrl}"><img src="${datosDB.logo}" alt="${datosDB.nombre}"></a>`;
-            else logoContainer.innerHTML = `<a href="${logoHomeUrl}" class="header-logo-text">${datosDB.nombre || 'Punto Clave Formación'}</a>`;
+            if (datosDB.logo) logoContainer.innerHTML = `<a href="${logoHomeUrl}"><img src="${datosDB.logo}" alt="${nombreEmpresa}"></a>`;
+            else logoContainer.innerHTML = `<a href="${logoHomeUrl}" class="header-logo-text">${nombreEmpresa}</a>`;
 
             document.getElementById('detalleTitulo').innerText = ofertaActual.titulo;
-            
+
             const carpetaObj = CARPETAS_DEFINIDAS.find(c => c.id === ofertaActual.carpeta);
             document.getElementById('detalleCarpeta').innerText = carpetaObj ? carpetaObj.nombre : (ofertaActual.carpeta || 'Próximos Cursos');
-            
-            // Lógica para inyectar la Infografía Dinámica o el texto plano
+
             let htmlInyectado = "";
 
             if (ofertaActual.datosCurso && (ofertaActual.datosCurso.fechas || ofertaActual.datosCurso.temario)) {
                 const d = ofertaActual.datosCurso;
-                
-                // Formatear listas
-                const listaParaQuien = d.paraQuien ? d.paraQuien.split('\n').map(i => i.trim()).filter(i => i !== '').map(i => `<li><i class="fa-solid fa-circle-check"></i> ${i}</li>`).join('') : '';
-                const listaTemario = d.temario ? d.temario.split('\n').map(i => i.trim()).filter(i => i !== '').map((i, idx) => `<li><span>${String(idx+1).padStart(2, '0')}</span> ${i}</li>`).join('') : '';
+
+                const listaParaQuien = d.paraQuien
+                    ? d.paraQuien.split('\n').map(i => i.trim()).filter(i => i !== '').map(i => `<li><i class="fa-solid fa-circle-check"></i> ${i}</li>`).join('')
+                    : '';
+                const listaTemario = d.temario
+                    ? d.temario.split('\n').map(i => i.trim()).filter(i => i !== '').map((i, idx) => `<li><span>${String(idx + 1).padStart(2, '0')}</span> ${i}</li>`).join('')
+                    : '';
 
                 htmlInyectado = `
                 <div class="curso-info-container">
@@ -336,16 +461,16 @@
                             <p class="iva">+ IVA</p>
                         </div>
                     </div>
-                    
+
                     <div class="info-banner">
-                        <i class="fa-solid fa-shield-halved"></i> Capacítate desde donde estés con el respaldo de ${datosDB.nombre}.
+                        <i class="fa-solid fa-shield-halved"></i> Capacítate desde donde estés con el respaldo de ${nombreEmpresa}.
                     </div>
 
                     <div class="curso-detalles-grid">
                         <div>
                             <h3 class="seccion-titulo"><i class="fa-solid fa-bullseye"></i> ¿QUÉ APRENDERÁS?</h3>
                             <p style="margin-bottom: 2rem;">${d.aprenderas || ''}</p>
-                            
+
                             <h3 class="seccion-titulo"><i class="fa-solid fa-user-group"></i> ¿PARA QUIÉN ES ESTE CURSO?</h3>
                             <ul class="lista-check">${listaParaQuien}</ul>
                         </div>
@@ -362,14 +487,21 @@
 
             document.getElementById('detalleTexto').innerHTML = htmlInyectado;
 
-            if (ofertaActual.img) document.getElementById('detalleImg').src = ofertaActual.img;
-            else document.getElementById('detalleImg').style.display = 'none';
+            const imgEl = document.getElementById('detalleImg');
+            const imgContainerEl = document.getElementById('detalleImgContainer');
+            if (ofertaActual.img) {
+                imgEl.src = ofertaActual.img;
+                imgEl.alt = ofertaActual.titulo;
+                imgContainerEl.style.display = 'block';
+            } else {
+                imgContainerEl.style.display = 'none';
+            }
 
             const numWsp = datosDB.wsp || '3313657617';
             const mensaje = encodeURIComponent(`Hola, me interesa obtener información sobre la capacitación: ${ofertaActual.titulo}`);
             document.getElementById('btnWspContacto').href = `https://wa.me/${numWsp}?text=${mensaje}`;
 
-            const enlacesContainer = document.getElementById('enlacesDinamicosContainer'); 
+            const enlacesContainer = document.getElementById('enlacesDinamicosContainer');
             enlacesContainer.innerHTML = '';
             if (datosDB.enlacesVecinos) {
                 datosDB.enlacesVecinos.forEach(link => {
@@ -381,7 +513,7 @@
                 document.getElementById('editTitulo').value = ofertaActual.titulo;
                 document.getElementById('editDetalle').value = ofertaActual.detalleCompleto || ofertaActual.descripcion;
 
-                if(ofertaActual.datosCurso) {
+                if (ofertaActual.datosCurso) {
                     document.getElementById('editFechas').value = ofertaActual.datosCurso.fechas || '';
                     document.getElementById('editHorario').value = ofertaActual.datosCurso.horario || '';
                     document.getElementById('editModalidad').value = ofertaActual.datosCurso.modalidad || '';
@@ -396,8 +528,9 @@
                 selectCarpeta.innerHTML = '';
                 CARPETAS_DEFINIDAS.forEach(c => {
                     const opt = document.createElement('option');
-                    opt.value = c.id; opt.innerText = c.nombre;
-                    if(c.id === ofertaActual.carpeta) opt.selected = true;
+                    opt.value = c.id;
+                    opt.innerText = c.nombre;
+                    if (c.id === ofertaActual.carpeta) opt.selected = true;
                     selectCarpeta.appendChild(opt);
                 });
             }
@@ -406,13 +539,12 @@
         document.getElementById('btnGuardarCambios').addEventListener('click', async () => {
             if (!ofertaActual && idOferta) return alert("No se localizó la oferta actual para actualizar.");
 
-            const index = datosDB.ofertas.findIndex(o => Number(o.id) === Number(idOferta));
+            const index = (datosDB.ofertas || []).findIndex(o => Number(o.id) === Number(idOferta));
             if (index !== -1) {
                 datosDB.ofertas[index].titulo = document.getElementById('editTitulo').value.trim();
                 datosDB.ofertas[index].carpeta = document.getElementById('editCarpeta').value;
                 datosDB.ofertas[index].detalleCompleto = document.getElementById('editDetalle').value.trim();
-                
-                // Actualizamos o creamos la infografía 
+
                 datosDB.ofertas[index].datosCurso = {
                     fechas: document.getElementById('editFechas').value.trim(),
                     horario: document.getElementById('editHorario').value.trim(),
