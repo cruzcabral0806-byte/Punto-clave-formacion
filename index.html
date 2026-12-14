@@ -650,9 +650,8 @@
         } finally {
             document.getElementById('loadingOverlay').style.display = 'none';
             inicializarInputs();
-            renderizarVista();
+            await actualizarWeb(false);
             configurarBuscador();
-            actualizarIndicadorEspacio();
         }
     }
 
@@ -732,7 +731,7 @@
         if (verMasContainer) verMasContainer.style.display = ofertasFiltradas.length > 4 ? 'block' : 'none';
     }
 
-    function renderizarVista() {
+    function pintarDOM() {
         document.getElementById('nombreEmpresaView').innerText = window.db.nombre;
         document.getElementById('footerNombre').innerText = window.db.nombre;
         document.getElementById('heroTituloView').innerText = window.db.heroTitulo;
@@ -760,11 +759,10 @@
                     const respaldo = [...window.db.carrusel];
                     window.db.carrusel.splice(idx, 1);
                     slideIndex = 0;
-                    renderizarVista();
-                    const ok = await guardarDatos();
+                    const ok = await actualizarWeb(true);
                     if (!ok && auth.currentUser) {
                         window.db.carrusel = respaldo;
-                        renderizarVista();
+                        pintarDOM();
                     }
                 });
             });
@@ -790,6 +788,12 @@
         });
         mostrarSlide(slideIndex);
         actualizarIndicadorEspacio();
+    }
+
+    async function actualizarWeb(persistir = true) {
+        pintarDOM();
+        if (!persistir) return true;
+        return await guardarDatos();
     }
 
     document.getElementById('btnNavCursos').addEventListener('click', (e) => { e.preventDefault(); window.location.href = `cursos.html${urlAdminParam}`; });
@@ -869,20 +873,17 @@
     document.getElementById('inputNombre').addEventListener('change', async (e) => {
         const prev = window.db.nombre;
         window.db.nombre = e.target.value;
-        renderizarVista();
-        if (!(await guardarDatos()) && auth.currentUser) { window.db.nombre = prev; renderizarVista(); }
+        if (!(await actualizarWeb(true)) && auth.currentUser) { window.db.nombre = prev; pintarDOM(); }
     });
     document.getElementById('inputHeroTitulo').addEventListener('change', async (e) => {
         const prev = window.db.heroTitulo;
         window.db.heroTitulo = e.target.value;
-        renderizarVista();
-        if (!(await guardarDatos()) && auth.currentUser) { window.db.heroTitulo = prev; renderizarVista(); }
+        if (!(await actualizarWeb(true)) && auth.currentUser) { window.db.heroTitulo = prev; pintarDOM(); }
     });
     document.getElementById('inputHeroSubtitulo').addEventListener('change', async (e) => {
         const prev = window.db.heroSubtitulo;
         window.db.heroSubtitulo = e.target.value;
-        renderizarVista();
-        if (!(await guardarDatos()) && auth.currentUser) { window.db.heroSubtitulo = prev; renderizarVista(); }
+        if (!(await actualizarWeb(true)) && auth.currentUser) { window.db.heroSubtitulo = prev; pintarDOM(); }
     });
     document.getElementById('inputEmail').addEventListener('change', (e) => { window.db.email = e.target.value; guardarDatos(); });
     document.getElementById('inputTel').addEventListener('change', (e) => { window.db.tel = e.target.value; guardarDatos(); });
@@ -893,8 +894,7 @@
             prepararImagenAltaCalidad(e.target.files[0], { maxWidth: 600, initialQuality: 0.92, maxDataUrlBytes: 120000 }, async (imgData) => {
                 const prev = window.db.logo;
                 window.db.logo = imgData;
-                renderizarVista();
-                if (!(await guardarDatos()) && auth.currentUser) { window.db.logo = prev; renderizarVista(); }
+                if (!(await actualizarWeb(true)) && auth.currentUser) { window.db.logo = prev; pintarDOM(); }
             });
         }
     });
@@ -903,10 +903,9 @@
         if (e.target.files[0]) {
             prepararImagenAltaCalidad(e.target.files[0], { maxWidth: 1200, initialQuality: 0.9, maxDataUrlBytes: 240000 }, async (imgData) => {
                 window.db.carrusel.push(imgData);
-                renderizarVista();
-                if (!(await guardarDatos()) && auth.currentUser) {
+                if (!(await actualizarWeb(true)) && auth.currentUser) {
                     window.db.carrusel.pop();
-                    renderizarVista();
+                    pintarDOM();
                 }
                 e.target.value = '';
             });
@@ -955,11 +954,10 @@
         window.db.ofertas.push(nuevaOferta);
         ofertaImgData = "";
         document.getElementById('ofertaForm').reset();
-        renderizarVista();
-        const guardado = await guardarDatos();
+        const guardado = await actualizarWeb(true);
         if (!guardado && auth.currentUser) {
             window.db.ofertas.pop();
-            renderizarVista();
+            pintarDOM();
         }
     });
 
@@ -973,10 +971,9 @@
         };
         window.db.enlacesVecinos.push(nuevoEnlace);
         document.getElementById('enlaceForm').reset();
-        renderizarVista();
-        if (!(await guardarDatos()) && auth.currentUser) {
+        if (!(await actualizarWeb(true)) && auth.currentUser) {
             window.db.enlacesVecinos.pop();
-            renderizarVista();
+            pintarDOM();
         }
     });
 
@@ -984,10 +981,9 @@
         if (confirm('¿Eliminar elemento?')) {
             const respaldo = [...window.db.ofertas];
             window.db.ofertas = window.db.ofertas.filter(o => o.id !== id);
-            renderizarVista();
-            if (!(await guardarDatos()) && auth.currentUser) {
+            if (!(await actualizarWeb(true)) && auth.currentUser) {
                 window.db.ofertas = respaldo;
-                renderizarVista();
+                pintarDOM();
             }
         }
     }
@@ -995,10 +991,9 @@
     async function eliminarEnlace(id) {
         const respaldo = [...window.db.enlacesVecinos];
         window.db.enlacesVecinos = window.db.enlacesVecinos.filter(l => l.id !== id);
-        renderizarVista();
-        if (!(await guardarDatos()) && auth.currentUser) {
+        if (!(await actualizarWeb(true)) && auth.currentUser) {
             window.db.enlacesVecinos = respaldo;
-            renderizarVista();
+            pintarDOM();
         }
     }
 
