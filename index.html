@@ -14,7 +14,7 @@
       gtag('js', new Date());
       gtag('config', 'AW-18487744424');
     </script>
-   <!-- Google tag (gtag.js) -->
+    <!-- Google tag (gtag.js) -->
     <link rel="icon" href="favicon.png" type="image/png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -23,7 +23,7 @@
             --primary-dark: #0369a1;
             --accent-orange: #f97316;
             --secondary: #122750;
-            --light: #f8fafc; 
+            --light: #f8fafc;
             --texto-titulos: #0f172a;
             --texto-parrafos: #475569;
         }
@@ -115,12 +115,16 @@
 
         .admin-panel { display: none; background: #f1f5f9; padding: 2rem; border-radius: 12px; margin-bottom: 3rem; border: 2px dashed #cbd5e1; color: #1e293b; }
         .admin-panel h2 { margin-bottom: 1rem; font-size: 1.4rem; }
+        .storage-meter { background: white; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.85rem 1rem; margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; font-size: 0.9rem; }
+        .storage-bar-wrap { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 0.4rem; }
+        .storage-bar-fill { height: 100%; width: 0%; background: #0284c7; transition: width 0.25s ease, background 0.25s ease; }
         .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
         .admin-box { background: white; padding: 1.2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; }
         .admin-box h3 { font-size: 1rem; margin-bottom: 0.8rem; color: var(--primary-dark); border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
         .form-group { margin-bottom: 0.8rem; }
         .form-group label { display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 0.2rem; }
         .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 0.4rem; border: 1px solid #cbd5e1; border-radius: 4px; }
+        .help-note { font-size: 0.76rem; color: #64748b; margin-top: 0.25rem; }
         .btn-panel { background: var(--secondary); color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%; margin-top: auto; }
         .btn-logout { background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 0.5rem; }
         .admin-link-item { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 0.4rem; margin-top: 0.4rem; border-radius: 4px; border: 1px solid #e2e8f0; font-size: 0.8rem;}
@@ -148,6 +152,85 @@
             .search-input:focus { width: 95%; }
             .search-results-dropdown { width: 90%; left: 5%; right: 5%; }
         }
+
+        /* ===== Experiencia visual renovada PCF ===== */
+        html { scroll-behavior: smooth; }
+        body { overflow-x: hidden; }
+        header { padding: .85rem max(1.25rem, calc((100vw - 1320px)/2)); box-shadow: 0 8px 28px rgba(7,25,55,.12); }
+        .header-logo img { max-height: 52px; }
+        .container { max-width: 1280px; margin: 2.25rem auto; }
+        .hero-section { position: relative; overflow: hidden; min-height: 430px; padding: clamp(1.5rem,4vw,3.5rem); border: 1px solid #e8eef6; box-shadow: 0 18px 55px rgba(18,39,80,.09); }
+        .hero-section::before { content:""; position:absolute; width:320px; height:320px; border-radius:50%; background:rgba(2,132,199,.055); top:-190px; left:-110px; pointer-events:none; }
+        .hero-content { position:relative; z-index:1; }
+        .hero-content h1 { font-size:clamp(2.15rem,4vw,3.35rem); letter-spacing:-1.5px; max-width:620px; }
+        .hero-content p { max-width:570px; font-size:1.08rem; line-height:1.8; }
+        .btn-hero-primary,.btn-hero-secondary { display:inline-flex; align-items:center; justify-content:center; min-height:48px; transition:transform .2s, box-shadow .2s, background .2s; }
+        .btn-hero-primary:hover,.btn-hero-secondary:hover { transform:translateY(-3px); box-shadow:0 10px 22px rgba(18,39,80,.14); }
+        .hero-features { gap:1rem 1.3rem; }
+        .hero-feature-item { background:#f5f9fd; border:1px solid #e8f0f7; border-radius:30px; padding:.55rem .8rem; }
+        .carrusel-container { height:clamp(280px,32vw,410px); border-radius:18px; background:linear-gradient(145deg,#122750,#075985); }
+        .carrusel-slide img { transition:transform 5s ease; }
+        .carrusel-slide:hover img { transform:scale(1.035); }
+        .carrusel-fallback { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:2rem; color:white; background:radial-gradient(circle at 80% 15%,rgba(249,115,22,.35),transparent 30%),linear-gradient(135deg,#122750 0%,#075985 100%); }
+        .carrusel-fallback .fallback-icon { width:94px;height:94px;display:grid;place-items:center;border-radius:28px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);font-size:2.8rem;margin-bottom:1.2rem; }
+        .carrusel-fallback h3 { font-size:clamp(1.35rem,2.4vw,2rem); margin-bottom:.55rem; }
+        .carrusel-fallback p { color:#dbeafe; max-width:330px; }
+        .section-title-center { font-size:clamp(1.65rem,3vw,2.2rem); letter-spacing:-.6px; margin-bottom:.65rem; }
+        .section-intro { text-align:center;color:#64748b;max-width:680px;margin:0 auto 2rem; }
+        .explora-section { margin:4.5rem 0 4rem; }
+        .explora-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:2rem; }
+        .explora-card { position:relative;min-height:210px;padding:1.6rem;border-radius:18px;background:white;border:1px solid #e4ebf3;box-shadow:0 8px 26px rgba(18,39,80,.055);text-decoration:none;color:inherit;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s; }
+        .explora-card:hover { transform:translateY(-6px);box-shadow:0 18px 36px rgba(18,39,80,.12);border-color:#8ac9e8; }
+        .explora-icon { width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:#eaf6fc;color:#0284c7;font-size:1.35rem;margin-bottom:1rem; }
+        .explora-card:nth-child(2) .explora-icon { background:#fff1e8;color:#f97316; }
+        .explora-card:nth-child(3) .explora-icon { background:#edf1fa;color:#122750; }
+        .explora-card h3 { font-size:1.12rem;color:#122750;margin-bottom:.45rem; }
+        .explora-card p { color:#64748b;font-size:.94rem; }
+        .explora-card .card-arrow { position:absolute;right:1.4rem;bottom:1.25rem;color:#0284c7;font-size:1.1rem; }
+        .beneficios-section { margin:4.5rem 0;padding:clamp(1.5rem,4vw,3rem);border-radius:22px;background:#122750;color:white;position:relative;overflow:hidden; }
+        .beneficios-section::after { content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.1);border-radius:50%;right:-120px;top:-170px;box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 70px rgba(255,255,255,.02); }
+        .beneficios-section .section-title-center { color:white; }
+        .beneficios-section .section-title-center::after { background:#f97316; }
+        .beneficios-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:2rem;position:relative;z-index:1; }
+        .beneficio { padding:1.1rem;text-align:center;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);border-radius:15px; }
+        .beneficio i { font-size:1.55rem;color:#fda66e;margin-bottom:.8rem; }
+        .beneficio h3 { font-size:1rem;margin-bottom:.35rem; }
+        .beneficio p { color:#cbd5e1;font-size:.86rem; }
+        .pasos-section { margin:4.5rem 0; }
+        .pasos-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem;margin-top:2rem; }
+        .paso { background:white;border:1px solid #e5edf5;border-radius:16px;padding:1.5rem; }
+        .paso-num { display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#fff0e6;color:#ea580c;font-weight:800;margin-bottom:1rem; }
+        .paso h3 { color:#122750;margin-bottom:.4rem;font-size:1.08rem; }
+        .paso p { color:#64748b;font-size:.92rem; }
+        .faq-section { max-width:900px;margin:4.5rem auto; }
+        .faq-list { display:grid;gap:.8rem;margin-top:1.7rem; }
+        .faq-list details { background:white;border:1px solid #e2e8f0;border-radius:12px;padding:1rem 1.2rem; }
+        .faq-list summary { cursor:pointer;font-weight:700;color:#122750;list-style:none;display:flex;justify-content:space-between;gap:1rem; }
+        .faq-list summary::-webkit-details-marker { display:none; }
+        .faq-list summary::after { content:'+';color:#f97316;font-size:1.3rem;line-height:1; }
+        .faq-list details[open] summary::after { content:'−'; }
+        .faq-list details p { color:#64748b;padding-top:.8rem;font-size:.94rem; }
+        .cta-final { text-align:center;padding:2.5rem 1.5rem;margin:4rem 0 1rem;background:linear-gradient(120deg,#eaf6fc,#fff5ed);border:1px solid #e2edf5;border-radius:20px; }
+        .cta-final h2 { color:#122750;font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:.55rem; }
+        .cta-final p { color:#64748b;margin-bottom:1.3rem; }
+        .cta-final a { display:inline-flex;align-items:center;gap:.55rem;background:#f97316;color:white;text-decoration:none;font-weight:800;padding:.85rem 1.4rem;border-radius:9px;transition:transform .2s,background .2s; }
+        .cta-final a:hover { background:#ea580c;transform:translateY(-2px); }
+        .oferta-card { border-radius:16px;box-shadow:0 8px 25px rgba(18,39,80,.06); }
+        .oferta-card img { height:190px; }
+        .oferta-content { text-align:left;padding:1.25rem; }
+        .oferta-content h3 { line-height:1.35; }
+        .empty-courses { grid-column:1/-1;background:white;border:1px dashed #cbd5e1;border-radius:16px;padding:2.2rem;text-align:center; }
+        .empty-courses i { font-size:2rem;color:#0284c7;margin-bottom:.7rem; }
+        .empty-courses h3 { color:#122750;margin-bottom:.4rem; }
+        .empty-courses p { color:#64748b;margin-bottom:1rem; }
+        .empty-courses a { display:inline-block;background:#122750;color:white;text-decoration:none;padding:.65rem 1.1rem;border-radius:30px;font-weight:700; }
+        .footer-box iframe { max-width:100%; }
+        .footer-box p { line-height:1.7; }
+        .reveal { opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease; }
+        .reveal.visible { opacity:1;transform:translateY(0); }
+        @media (max-width:900px) { .explora-grid{grid-template-columns:1fr 1fr}.beneficios-grid{grid-template-columns:1fr 1fr}.hero-content h1{font-size:2.35rem} }
+        @media (max-width:620px) { header{padding:.75rem 1rem}.container{padding:0 1rem;margin:1.2rem auto}.hero-section{gap:1.35rem;padding:1.25rem;border-radius:14px;margin-bottom:3rem}.hero-content h1{font-size:2rem;letter-spacing:-.8px}.hero-content p{font-size:1rem;margin-bottom:1.3rem}.hero-buttons{display:grid;grid-template-columns:1fr}.hero-features{gap:.55rem;padding-top:1rem}.hero-feature-item{font-size:.76rem}.carrusel-container{height:260px}.explora-grid,.pasos-grid{grid-template-columns:1fr}.explora-card{min-height:175px}.beneficios-grid{grid-template-columns:1fr 1fr}.beneficios-section{margin:3rem 0;padding:1.4rem 1rem}.beneficio{padding:.9rem .6rem}.beneficio h3{font-size:.9rem}.beneficio p{font-size:.78rem}.section-title-center{font-size:1.55rem}.ofertas-grid{grid-template-columns:1fr}.oferta-card img{height:205px}.faq-section,.pasos-section,.explora-section{margin:3rem 0}.cta-final{margin:3rem 0;padding:1.8rem 1rem}.footer-content{grid-template-columns:1fr} }
+        @media (prefers-reduced-motion: reduce) { html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important} }
     </style>
 </head>
 <body>
@@ -174,7 +257,7 @@
     </header>
 
     <div class="container">
-        
+
         <div class="hero-section">
             <div class="hero-content">
                 <h1 id="heroTituloView">Impulsamos tu crecimiento profesional</h1>
@@ -198,6 +281,68 @@
             </div>
         </div>
 
+        <section class="explora-section reveal" aria-labelledby="exploraTitulo">
+            <h2 class="section-title-center" id="exploraTitulo">Encuentra la capacitación que necesitas</h2>
+            <p class="section-intro">Explora nuestras opciones de formación y descubre cómo seguir desarrollando tus habilidades.</p>
+            <div class="explora-grid">
+                <a class="explora-card" href="cursos.html">
+                    <span class="explora-icon"><i class="fa-solid fa-laptop-code"></i></span>
+                    <h3>Conoce nuestros cursos</h3>
+                    <p>Consulta las próximas capacitaciones, sus fechas y detalles.</p>
+                    <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+                <a class="explora-card" href="catalogo.html">
+                    <span class="explora-icon"><i class="fa-solid fa-layer-group"></i></span>
+                    <h3>Explora el catálogo</h3>
+                    <p>Encuentra alternativas de formación para tus objetivos profesionales.</p>
+                    <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+                <a class="explora-card" href="#contacto">
+                    <span class="explora-icon"><i class="fa-solid fa-people-group"></i></span>
+                    <h3>Capacita a tu equipo</h3>
+                    <p>Platícanos qué necesita tu empresa y solicita una propuesta.</p>
+                    <span class="card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </section>
+
+        <section class="beneficios-section reveal" aria-labelledby="beneficiosTitulo">
+            <h2 class="section-title-center" id="beneficiosTitulo">Aprender abre nuevas oportunidades</h2>
+            <p class="section-intro" style="color:#cbd5e1">En Punto Clave Formación buscamos que cada capacitación aporte a tu desarrollo.</p>
+            <div class="beneficios-grid">
+                <article class="beneficio"><i class="fa-solid fa-chalkboard-user"></i><h3>Instructores especializados</h3><p>Aprende con orientación y experiencia profesional.</p></article>
+                <article class="beneficio"><i class="fa-solid fa-screwdriver-wrench"></i><h3>Enfoque práctico</h3><p>Conocimientos que puedes llevar a tu entorno laboral.</p></article>
+                <article class="beneficio"><i class="fa-solid fa-building"></i><h3>Personas y empresas</h3><p>Opciones de capacitación para distintos objetivos.</p></article>
+                <article class="beneficio"><i class="fa-solid fa-award"></i><h3>Constancia</h3><p>Consulta los requisitos de participación de cada curso.</p></article>
+            </div>
+        </section>
+
+        <section class="pasos-section reveal" aria-labelledby="pasosTitulo">
+            <h2 class="section-title-center" id="pasosTitulo">Comienza en solo tres pasos</h2>
+            <p class="section-intro">Hacer espacio para aprender puede ser más sencillo de lo que imaginas.</p>
+            <div class="pasos-grid">
+                <article class="paso"><span class="paso-num">01</span><h3>Explora</h3><p>Revisa los cursos disponibles y encuentra el tema que se adapta a tus metas.</p></article>
+                <article class="paso"><span class="paso-num">02</span><h3>Solicita información</h3><p>Consulta fechas, horarios, modalidad e inversión de la capacitación.</p></article>
+                <article class="paso"><span class="paso-num">03</span><h3>Inscríbete</h3><p>Recibe orientación para completar tu registro y prepararte para comenzar.</p></article>
+            </div>
+        </section>
+
+        <section class="faq-section reveal" aria-labelledby="faqTitulo">
+            <h2 class="section-title-center" id="faqTitulo">¿Tienes dudas?</h2>
+            <p class="section-intro">Aquí puedes encontrar una primera orientación. Si necesitas más información, contáctanos.</p>
+            <div class="faq-list">
+                <details><summary>¿Cómo puedo conocer los próximos cursos?</summary><p>Visita la sección de Cursos o consulta el Catálogo de cursos desde el menú principal.</p></details>
+                <details><summary>¿Puedo solicitar capacitación para mi empresa?</summary><p>Sí. Utiliza el botón de capacitación empresarial o nuestros datos de contacto para compartirnos tus necesidades.</p></details>
+                <details><summary>¿Dónde consulto fechas, horarios y costos?</summary><p>Entra a la información de cada curso para revisar sus detalles o solicita información directamente a nuestro equipo.</p></details>
+            </div>
+        </section>
+
+        <section class="cta-final reveal">
+            <h2>Tu siguiente aprendizaje comienza aquí</h2>
+            <p>Conoce nuestras opciones de capacitación o solicita información para tu empresa.</p>
+            <a href="#contacto"><i class="fa-solid fa-comments"></i> Quiero más información</a>
+        </section>
+
         <h2 class="section-title-center" id="secServicios">Explora nuestros próximos cursos</h2>
         <div class="carpetas-container" id="carpetasBarra"></div>
         <div class="ofertas-grid" id="ofertasContainer"></div>
@@ -207,6 +352,17 @@
 
         <div class="admin-panel" id="adminPanel">
             <h2><i class="fa-solid fa-sliders"></i> Panel de Configuración En Vivo</h2>
+
+            <div class="storage-meter">
+                <div style="flex: 1; min-width: 220px;">
+                    <strong>Espacio del documento en Firestore (límite 1 MB):</strong>
+                    <span id="storageMeterText">Calculando...</span>
+                    <div class="storage-bar-wrap">
+                        <div class="storage-bar-fill" id="storageBarFill"></div>
+                    </div>
+                </div>
+            </div>
+
             <div class="admin-grid">
 
                 <div class="admin-box">
@@ -230,7 +386,11 @@
                         <div class="form-group"><label>Nombre:</label><input type="text" id="inputNombre"></div>
                         <div class="form-group"><label>Título Hero:</label><input type="text" id="inputHeroTitulo"></div>
                         <div class="form-group"><label>Subtítulo Hero:</label><input type="text" id="inputHeroSubtitulo"></div>
-                        <div class="form-group"><label>Subir Logo:</label><input type="file" id="inputLogo" accept="image/*"></div>
+                        <div class="form-group">
+                            <label>Subir Logo:</label>
+                            <input type="file" id="inputLogo" accept="image/*">
+                            <p class="help-note">Optimizado hasta 600px en alta calidad sin exceder el límite de Firestore.</p>
+                        </div>
                     </div>
                 </div>
 
@@ -248,8 +408,7 @@
                         <h3>3. Publicar Elemento</h3>
                         <div class="form-group"><input type="text" id="ofertaTitulo" placeholder="Título" required></div>
                         <div class="form-group"><textarea id="ofertaDesc" rows="2" placeholder="Descripción corta" required></textarea></div>
-                        
-                        <!-- NUEVO: Acordeón para Infografía -->
+
                         <details style="margin-bottom: 1rem; background: #f8fafc; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 6px;">
                             <summary style="font-weight:bold; cursor:pointer; font-size: 0.9rem; color: var(--primary-dark);">📊 Añadir formato Infografía (Opcional)</summary>
                             <div style="margin-top: 10px;">
@@ -273,7 +432,10 @@
                                 <option value="catalogo">Catálogo de Cursos</option>
                             </select>
                         </div>
-                        <div class="form-group"><input type="file" id="ofertaImgInput" accept="image/*"></div>
+                        <div class="form-group">
+                            <input type="file" id="ofertaImgInput" accept="image/*">
+                            <p class="help-note">Alta nitidez (hasta 900px) con control automático para no rebasar 1 MB.</p>
+                        </div>
                         <button type="submit" class="btn-panel">Publicar</button>
                     </form>
                 </div>
@@ -298,7 +460,11 @@
                 <div class="admin-box">
                     <div>
                         <h3>5. Carrusel de Fotos</h3>
-                        <div class="form-group"><label>Añadir Foto al Banner:</label><input type="file" id="inputCarrusel" accept="image/*"></div>
+                        <div class="form-group">
+                            <label>Añadir Foto al Banner:</label>
+                            <input type="file" id="inputCarrusel" accept="image/*">
+                            <p class="help-note">Hasta 1200px manteniendo alta calidad visual.</p>
+                        </div>
                         <div id="adminCarruselLista"></div>
                     </div>
                 </div>
@@ -311,7 +477,7 @@
         <div class="footer-content">
             <div class="footer-box">
                 <h4>📍 Dónde Estamos</h4>
-                <p><i class="fa-solid fa-map-marker-alt"></i> Gral Pablo Quiroga 201, Hab Seattle, 45180</p>
+                <p><i class="fa-solid fa-map-marker-alt"></i> Gral Pablo Quiroga 201, Hab Seattle, C.P 45180,.</p>
                 <p style="margin-bottom: 10px;">Zapopan, Jal.</p>
                 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10463.634299083964!2d-103.41990379999994!3d20.619324799999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8428af59d114bd4d%3A0xe5e1900985aad461!2sCasa%20Monochrome%20!5e1!3m2!1ses-419!2smx!4v1783747707397!5m2!1ses-419!2smx" width="100%" height="150" style="border:0; border-radius: 8px;" loading="lazy"></iframe>
             </div>
@@ -354,6 +520,9 @@
     const dbFirestore = getFirestore(app);
     const auth = getAuth(app);
 
+    const FIRESTORE_MAX_BYTES = 1048576; // 1 MiB
+    const FIRESTORE_SAFE_BYTES = 960000; // Margen seguro para metadatos del documento
+
     const menuToggle = document.getElementById('menuToggle');
     const headerNav = document.getElementById('headerNav');
 
@@ -395,19 +564,20 @@
             if (loginSection) loginSection.style.display = 'block';
             if (userSection) userSection.style.display = 'none';
         }
+        actualizarIndicadorEspacio();
     });
 
     const CARPETAS_DEFINIDAS = [{ id: "Próximos Cursos", nombre: "Próximos Cursos", icono: "🚀" }];
     const defectoDB = { nombre: "Punto Clave Formación", heroTitulo: "Impulsamos tu crecimiento profesional", heroSubtitulo: "Capacitación práctica, actualizada y de calidad para personas y empresas.", logo: "", email: "puntoclaveformacion@gmail.com", tel: "+3347106338", wsp: "3331060030", ofertas: [], enlacesVecinos: [], carrusel: [] };
 
-    window.db = defectoDB;
+    window.db = structuredClone(defectoDB);
     let slideIndex = 0;
     let carruselInterval;
 
     const urlParams = new URLSearchParams(window.location.search);
     const esAdmin = urlParams.get('modo') === 'editar';
     const urlAdminParam = esAdmin ? '?modo=editar' : '';
-    
+
     if (esAdmin) {
         document.body.classList.add('es-admin');
         document.getElementById('adminPanel').style.display = 'block';
@@ -419,20 +589,71 @@
     document.getElementById('btnNavNosotros').href = `nosotros.html${urlAdminParam}`;
     document.getElementById('enlaceVerMasCursos').href = `cursos.html${urlAdminParam}`;
 
+    function calcularBytesDocumento(obj = window.db) {
+        return new Blob([JSON.stringify(obj)]).size;
+    }
+
+    function actualizarIndicadorEspacio() {
+        const meterText = document.getElementById('storageMeterText');
+        const barFill = document.getElementById('storageBarFill');
+        if (!meterText || !barFill) return;
+
+        const bytes = calcularBytesDocumento();
+        const kb = (bytes / 1024).toFixed(1);
+        const maxKb = (FIRESTORE_MAX_BYTES / 1024).toFixed(0);
+        const pct = Math.min(100, (bytes / FIRESTORE_SAFE_BYTES) * 100);
+
+        meterText.textContent = `${kb} KB / ${maxKb} KB (${pct.toFixed(0)}% del margen seguro)`;
+        barFill.style.width = `${pct}%`;
+
+        if (bytes >= FIRESTORE_SAFE_BYTES) {
+            barFill.style.background = '#dc2626';
+        } else if (pct >= 75) {
+            barFill.style.background = '#f97316';
+        } else {
+            barFill.style.background = '#0284c7';
+        }
+    }
+
+    function validarTamanoAntesDeGuardar(candidateObj) {
+        const bytes = calcularBytesDocumento(candidateObj);
+        if (bytes > FIRESTORE_SAFE_BYTES) {
+            const actualKb = (bytes / 1024).toFixed(1);
+            alert(
+                `El tamaño de los datos (${actualKb} KB) supera el margen seguro del límite de 1 MB (1024 KB) por documento en Firestore.\n\n` +
+                `Para no perder calidad ni rebasar el límite, elimina alguna imagen antigua del carrusel o de cursos anteriores antes de guardar.`
+            );
+            return false;
+        }
+        return true;
+    }
+
     async function cargarDatosFirebase() {
         try {
             const docRef = doc(dbFirestore, "configuracion", "general");
             const docSnap = await getDoc(docRef);
             if (docSnap.exists()) {
                 window.db = docSnap.data();
-                if(!window.db.ofertas) window.db.ofertas = [];
-                if(!window.db.enlacesVecinos) window.db.enlacesVecinos = [];
-                if(!window.db.carrusel) window.db.carrusel = [];
-                if(!window.db.heroTitulo) window.db.heroTitulo = defectoDB.heroTitulo;
-                if(!window.db.heroSubtitulo) window.db.heroSubtitulo = defectoDB.heroSubtitulo;
-            } else { await setDoc(docRef, defectoDB); window.db = defectoDB; }
-        } catch (error) { console.error("Error cargando desde Firebase:", error); }
-        finally { document.getElementById('loadingOverlay').style.display = 'none'; inicializarInputs(); actualizarWeb(); configurarBuscador(); }
+                if (!window.db.ofertas) window.db.ofertas = [];
+                if (!window.db.enlacesVecinos) window.db.enlacesVecinos = [];
+                if (!window.db.carrusel) window.db.carrusel = [];
+                if (!window.db.heroTitulo) window.db.heroTitulo = defectoDB.heroTitulo;
+                if (!window.db.heroSubtitulo) window.db.heroSubtitulo = defectoDB.heroSubtitulo;
+            } else {
+                window.db = structuredClone(defectoDB);
+                if (auth.currentUser) {
+                    await setDoc(docRef, window.db);
+                }
+            }
+        } catch (error) {
+            console.error("Error cargando desde Firebase:", error);
+        } finally {
+            document.getElementById('loadingOverlay').style.display = 'none';
+            inicializarInputs();
+            renderizarVista();
+            configurarBuscador();
+            actualizarIndicadorEspacio();
+        }
     }
 
     function configurarBuscador() {
@@ -472,42 +693,53 @@
     }
 
     async function guardarDatos() {
-        if (!auth.currentUser) return; 
-        try { const docRef = doc(dbFirestore, "configuracion", "general"); await setDoc(docRef, window.db, { merge: true }); }
-        catch (e) { console.error(e); alert("No se pudo guardar: " + e.message); }
+        actualizarIndicadorEspacio();
+        if (!validarTamanoAntesDeGuardar(window.db)) return false;
+        if (!auth.currentUser) {
+            if (esAdmin) alert("Inicia sesión en '0. Acceso Administrador' para guardar cambios en Firestore.");
+            return false;
+        }
+        try {
+            const docRef = doc(dbFirestore, "configuracion", "general");
+            await setDoc(docRef, window.db, { merge: true });
+            return true;
+        } catch (e) {
+            console.error(e);
+            alert("No se pudo guardar: " + e.message);
+            return false;
+        }
     }
 
     function renderizarOfertas() {
-        const ofertasContainer = document.getElementById('ofertasContainer'); 
+        const ofertasContainer = document.getElementById('ofertasContainer');
         const verMasContainer = document.getElementById('verMasContainer');
         ofertasContainer.innerHTML = '';
         const ofertasFiltradas = window.db.ofertas.filter(o => (o.seccion || "servicios") === "servicios");
         if (ofertasFiltradas.length === 0) {
-            ofertasContainer.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: #94a3b8; padding: 2rem;">No hay publicaciones disponibles en esta sección por el momento.</div>`;
+            ofertasContainer.innerHTML = `<div class="empty-courses"><i class="fa-regular fa-calendar-check"></i><h3>Próximamente tendremos nuevas capacitaciones</h3><p>Mientras tanto, explora nuestro catálogo o contáctanos para encontrar la formación que buscas.</p><a href="catalogo.html${urlAdminParam}">Explorar catálogo <i class="fa-solid fa-arrow-right"></i></a></div>`;
             if (verMasContainer) verMasContainer.style.display = 'none';
             return;
         }
         ofertasFiltradas.slice(0, 4).forEach(o => {
-            const card = document.createElement('div'); card.className = 'oferta-card'; card.style.cursor = 'pointer'; 
+            const card = document.createElement('div'); card.className = 'oferta-card'; card.style.cursor = 'pointer';
             const imgSrc = o.img || 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23cbd5e1"/><text x="50%" y="50%" fill="%2394a3b8" dominant-baseline="middle" text-anchor="middle">Sin Imagen</text></svg>';
             const fechaHtml = (o.datosCurso && o.datosCurso.fechas) ? `<p style="font-size: 0.85rem; color: var(--accent-orange); font-weight: bold; margin-top: 0.5rem;"><i class="fa-regular fa-calendar"></i> ${o.datosCurso.fechas}</p>` : '';
             card.innerHTML = `<img src="${imgSrc}" alt="${o.titulo}"><div class="oferta-content"><div><h3 style="margin: 0; font-size: 1.05rem; color: var(--texto-titulos); font-weight: 600;">${o.titulo}</h3>${fechaHtml}<p style="font-size: 0.85rem; color: #64748b; margin-top: 0.5rem; text-align: left; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${o.descripcion || ''}</p></div><button class="btn-eliminar">Borrar</button></div>`;
-            card.addEventListener('click', (e) => { if(e.target.classList.contains('btn-eliminar')) return; window.location.href = `detalle.html?id=${o.id}${esAdmin ? '&modo=editar' : ''}`; });
-            card.querySelector('.btn-eliminar').addEventListener('click', () => eliminarOferta(o.id));
+            card.addEventListener('click', (e) => { if (e.target.closest('.btn-eliminar')) return; window.location.href = `detalle.html?id=${o.id}${esAdmin ? '&modo=editar' : ''}`; });
+            card.querySelector('.btn-eliminar').addEventListener('click', (e) => { e.stopPropagation(); eliminarOferta(o.id); });
             ofertasContainer.appendChild(card);
         });
         if (verMasContainer) verMasContainer.style.display = ofertasFiltradas.length > 4 ? 'block' : 'none';
     }
 
-    function actualizarWeb() {
-        guardarDatos();
+    function renderizarVista() {
         document.getElementById('nombreEmpresaView').innerText = window.db.nombre;
         document.getElementById('footerNombre').innerText = window.db.nombre;
         document.getElementById('heroTituloView').innerText = window.db.heroTitulo;
         document.getElementById('heroSubtituloView').innerText = window.db.heroSubtitulo;
-        
+
         const logoContainer = document.getElementById('headerLogoView');
-        if(window.db.logo) logoContainer.innerHTML = `<a href="index.html${urlAdminParam}"><img src="${window.db.logo}" alt="${window.db.nombre}"></a>`;
+        if (window.db.logo) logoContainer.innerHTML = `<a href="index.html${urlAdminParam}"><img src="${window.db.logo}" alt="${window.db.nombre}"></a>`;
         else logoContainer.innerHTML = `<a href="index.html${urlAdminParam}" class="header-logo-text">${window.db.nombre}</a>`;
 
         const contenedor = document.getElementById('carruselContenedor');
@@ -517,21 +749,38 @@
 
         if (window.db.carrusel && window.db.carrusel.length > 0) {
             contenedor.style.display = 'block';
+            contenedor.querySelectorAll('.carrusel-btn').forEach(btn => btn.style.display = 'flex');
             window.db.carrusel.forEach((imgSrc, index) => {
-                track.innerHTML += `<div class="carrusel-slide"><img src="${imgSrc}"></div>`;
+                track.innerHTML += `<div class="carrusel-slide"><img src="${imgSrc}" alt="Slide ${index + 1}"></div>`;
                 adminCarruselLista.innerHTML += `<div class="admin-link-item"><span>🖼️ Foto ${index + 1}</span><button class="btn-mini-borrar" data-index="${index}">x</button></div>`;
             });
             adminCarruselLista.querySelectorAll('.btn-mini-borrar').forEach(btn => {
-                btn.addEventListener('click', (e) => { window.db.carrusel.splice(e.target.getAttribute('data-index'), 1); slideIndex = 0; actualizarWeb(); });
+                btn.addEventListener('click', async (e) => {
+                    const idx = Number(e.target.getAttribute('data-index'));
+                    const respaldo = [...window.db.carrusel];
+                    window.db.carrusel.splice(idx, 1);
+                    slideIndex = 0;
+                    renderizarVista();
+                    const ok = await guardarDatos();
+                    if (!ok && auth.currentUser) {
+                        window.db.carrusel = respaldo;
+                        renderizarVista();
+                    }
+                });
             });
             iniciarAutoCarrusel();
-        } else { contenedor.style.display = 'none'; clearInterval(carruselInterval); }
+        } else {
+            contenedor.style.display = 'block';
+            track.innerHTML = `<div class="carrusel-slide"><div class="carrusel-fallback"><div class="fallback-icon"><i class="fa-solid fa-lightbulb"></i></div><h3>Invierte en tu crecimiento</h3><p>Descubre nuevas habilidades y lleva tus conocimientos al siguiente nivel.</p></div></div>`;
+            clearInterval(carruselInterval);
+            contenedor.querySelectorAll('.carrusel-btn').forEach(btn => btn.style.display = 'none');
+        }
 
         renderizarOfertas();
-        const enlacesContainer = document.getElementById('enlacesDinamicosContainer'); 
+        const enlacesContainer = document.getElementById('enlacesDinamicosContainer');
         const adminEnlacesLista = document.getElementById('adminEnlacesLista');
         enlacesContainer.innerHTML = ''; adminEnlacesLista.innerHTML = '';
-        
+
         window.db.enlacesVecinos.forEach(link => {
             enlacesContainer.innerHTML += `<a class="btn-contacto btn-dinamico" href="${link.url}" target="_blank"><i class="${link.icono}"></i> ${link.nombre}</a>`;
             const itemL = document.createElement('div'); itemL.className = "admin-link-item";
@@ -540,6 +789,7 @@
             adminEnlacesLista.appendChild(itemL);
         });
         mostrarSlide(slideIndex);
+        actualizarIndicadorEspacio();
     }
 
     document.getElementById('btnNavCursos').addEventListener('click', (e) => { e.preventDefault(); window.location.href = `cursos.html${urlAdminParam}`; });
@@ -555,42 +805,128 @@
     window.cambiarSlide = function(direccion) { slideIndex += direccion; mostrarSlide(slideIndex); iniciarAutoCarrusel(); }
     function iniciarAutoCarrusel() { clearInterval(carruselInterval); carruselInterval = setInterval(() => { slideIndex++; mostrarSlide(slideIndex); }, 4000); }
 
-    function comprimirImagen(file, maxWidth, quality, callback) {
+    /**
+     * Optimiza una imagen manteniendo alta nitidez:
+     * - Escala solo si excede maxWidth (nunca amplia).
+     * - Prefiere WebP en alta calidad (0.90) y cae a JPEG (0.90) si el navegador no soporta WebP.
+     * - Si supera maxDataUrlBytes, reduce ligeramente calidad/dimensión hasta caber.
+     */
+    function prepararImagenAltaCalidad(file, { maxWidth = 1000, initialQuality = 0.9, maxDataUrlBytes = 280000 }, callback) {
         const reader = new FileReader();
         reader.onload = function (event) {
             const img = new Image();
             img.onload = function () {
                 const canvas = document.createElement('canvas');
-                let width = img.width, height = img.height;
-                if (width > maxWidth) { height = (height * maxWidth) / width; width = maxWidth; }
-                canvas.width = width; canvas.height = height;
-                canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-                callback(canvas.toDataURL('image/jpeg', quality));
+                const ctx = canvas.getContext('2d');
+                let targetWidth = img.width;
+                let targetHeight = img.height;
+
+                if (targetWidth > maxWidth) {
+                    targetHeight = Math.round((targetHeight * maxWidth) / targetWidth);
+                    targetWidth = maxWidth;
+                }
+
+                let mimeType = 'image/webp';
+                canvas.width = Math.max(1, targetWidth);
+                canvas.height = Math.max(1, targetHeight);
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                if (!canvas.toDataURL(mimeType, initialQuality).startsWith('data:image/webp')) {
+                    mimeType = 'image/jpeg';
+                }
+
+                let currentWidth = canvas.width;
+                let currentHeight = canvas.height;
+                let quality = initialQuality;
+                let resultDataUrl = canvas.toDataURL(mimeType, quality);
+
+                while (new Blob([resultDataUrl]).size > maxDataUrlBytes && (quality > 0.65 || currentWidth > 500)) {
+                    if (quality > 0.72) {
+                        quality = Number((quality - 0.06).toFixed(2));
+                    } else if (currentWidth > 500) {
+                        currentWidth = Math.round(currentWidth * 0.85);
+                        currentHeight = Math.round(currentHeight * 0.85);
+                        canvas.width = currentWidth;
+                        canvas.height = currentHeight;
+                        ctx.imageSmoothingEnabled = true;
+                        ctx.imageSmoothingQuality = 'high';
+                        ctx.drawImage(img, 0, 0, currentWidth, currentHeight);
+                    } else {
+                        quality = Math.max(0.55, Number((quality - 0.05).toFixed(2)));
+                    }
+                    resultDataUrl = canvas.toDataURL(mimeType, quality);
+                }
+
+                callback(resultDataUrl);
             };
             img.src = event.target.result;
         };
         reader.readAsDataURL(file);
     }
 
-    document.getElementById('inputNombre').addEventListener('change', (e) => { window.db.nombre = e.target.value; actualizarWeb(); });
-    document.getElementById('inputHeroTitulo').addEventListener('change', (e) => { window.db.heroTitulo = e.target.value; actualizarWeb(); });
-    document.getElementById('inputHeroSubtitulo').addEventListener('change', (e) => { window.db.heroSubtitulo = e.target.value; actualizarWeb(); });
+    document.getElementById('inputNombre').addEventListener('change', async (e) => {
+        const prev = window.db.nombre;
+        window.db.nombre = e.target.value;
+        renderizarVista();
+        if (!(await guardarDatos()) && auth.currentUser) { window.db.nombre = prev; renderizarVista(); }
+    });
+    document.getElementById('inputHeroTitulo').addEventListener('change', async (e) => {
+        const prev = window.db.heroTitulo;
+        window.db.heroTitulo = e.target.value;
+        renderizarVista();
+        if (!(await guardarDatos()) && auth.currentUser) { window.db.heroTitulo = prev; renderizarVista(); }
+    });
+    document.getElementById('inputHeroSubtitulo').addEventListener('change', async (e) => {
+        const prev = window.db.heroSubtitulo;
+        window.db.heroSubtitulo = e.target.value;
+        renderizarVista();
+        if (!(await guardarDatos()) && auth.currentUser) { window.db.heroSubtitulo = prev; renderizarVista(); }
+    });
     document.getElementById('inputEmail').addEventListener('change', (e) => { window.db.email = e.target.value; guardarDatos(); });
     document.getElementById('inputTel').addEventListener('change', (e) => { window.db.tel = e.target.value; guardarDatos(); });
     document.getElementById('inputWsp').addEventListener('change', (e) => { window.db.wsp = e.target.value; guardarDatos(); });
 
-    document.getElementById('inputLogo').addEventListener('change', (e) => { if(e.target.files[0]) comprimirImagen(e.target.files[0], 600, 0.9, (base64) => { window.db.logo = base64; actualizarWeb(); }); });
-    document.getElementById('inputCarrusel').addEventListener('change', (e) => { if(e.target.files[0]) comprimirImagen(e.target.files[0], 600, 0.5, (base64) => { window.db.carrusel.push(base64); actualizarWeb(); }); });
+    document.getElementById('inputLogo').addEventListener('change', (e) => {
+        if (e.target.files[0]) {
+            prepararImagenAltaCalidad(e.target.files[0], { maxWidth: 600, initialQuality: 0.92, maxDataUrlBytes: 120000 }, async (imgData) => {
+                const prev = window.db.logo;
+                window.db.logo = imgData;
+                renderizarVista();
+                if (!(await guardarDatos()) && auth.currentUser) { window.db.logo = prev; renderizarVista(); }
+            });
+        }
+    });
 
-    let ofertaImgBase64 = "";
-    document.getElementById('ofertaImgInput').addEventListener('change', (e) => { if (e.target.files[0]) comprimirImagen(e.target.files[0], 500, 0.5, (base64) => ofertaImgBase64 = base64); });
+    document.getElementById('inputCarrusel').addEventListener('change', (e) => {
+        if (e.target.files[0]) {
+            prepararImagenAltaCalidad(e.target.files[0], { maxWidth: 1200, initialQuality: 0.9, maxDataUrlBytes: 240000 }, async (imgData) => {
+                window.db.carrusel.push(imgData);
+                renderizarVista();
+                if (!(await guardarDatos()) && auth.currentUser) {
+                    window.db.carrusel.pop();
+                    renderizarVista();
+                }
+                e.target.value = '';
+            });
+        }
+    });
 
-    document.getElementById('ofertaForm').addEventListener('submit', (e) => {
+    let ofertaImgData = "";
+    document.getElementById('ofertaImgInput').addEventListener('change', (e) => {
+        if (e.target.files[0]) {
+            prepararImagenAltaCalidad(e.target.files[0], { maxWidth: 900, initialQuality: 0.9, maxDataUrlBytes: 200000 }, (imgData) => {
+                ofertaImgData = imgData;
+            });
+        }
+    });
+
+    document.getElementById('ofertaForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const descCorta = document.getElementById('ofertaDesc').value;
         const descLarga = document.getElementById('ofertaDetalleCompleto').value.trim();
-        
-        // Objeto de la infografía
+
         const datosCurso = {
             fechas: document.getElementById('ofertaFechas').value.trim(),
             horario: document.getElementById('ofertaHorario').value.trim(),
@@ -602,23 +938,84 @@
             temario: document.getElementById('ofertaTemario').value.trim()
         };
 
-        window.db.ofertas.push({ 
-            id: Date.now(), 
-            titulo: document.getElementById('ofertaTitulo').value, 
-            descripcion: descCorta, 
-            detalleCompleto: descLarga !== "" ? descLarga : descCorta, 
-            datosCurso: datosCurso, // Guardamos los datos estructurados
+        const nuevaOferta = {
+            id: Date.now(),
+            titulo: document.getElementById('ofertaTitulo').value,
+            descripcion: descCorta,
+            detalleCompleto: descLarga !== "" ? descLarga : descCorta,
+            datosCurso: datosCurso,
             seccion: document.getElementById('ofertaSeccionSelect').value,
-            carpeta: "Próximos Cursos", 
-            img: ofertaImgBase64 
-        });
-        ofertaImgBase64 = ""; document.getElementById('ofertaForm').reset(); actualizarWeb();
+            carpeta: "Próximos Cursos",
+            img: ofertaImgData
+        };
+
+        const candidato = { ...window.db, ofertas: [...window.db.ofertas, nuevaOferta] };
+        if (!validarTamanoAntesDeGuardar(candidato)) return;
+
+        window.db.ofertas.push(nuevaOferta);
+        ofertaImgData = "";
+        document.getElementById('ofertaForm').reset();
+        renderizarVista();
+        const guardado = await guardarDatos();
+        if (!guardado && auth.currentUser) {
+            window.db.ofertas.pop();
+            renderizarVista();
+        }
     });
 
-    document.getElementById('enlaceForm').addEventListener('submit', (e) => { e.preventDefault(); window.db.enlacesVecinos.push({ id: Date.now(), nombre: document.getElementById('enlaceNombre').value, url: document.getElementById('enlaceUrl').value, icono: document.getElementById('enlaceIcono').value }); document.getElementById('enlaceForm').reset(); actualizarWeb(); });
+    document.getElementById('enlaceForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nuevoEnlace = {
+            id: Date.now(),
+            nombre: document.getElementById('enlaceNombre').value,
+            url: document.getElementById('enlaceUrl').value,
+            icono: document.getElementById('enlaceIcono').value
+        };
+        window.db.enlacesVecinos.push(nuevoEnlace);
+        document.getElementById('enlaceForm').reset();
+        renderizarVista();
+        if (!(await guardarDatos()) && auth.currentUser) {
+            window.db.enlacesVecinos.pop();
+            renderizarVista();
+        }
+    });
 
-    function eliminarOferta(id) { if(confirm('¿Eliminar elemento?')) { window.db.ofertas = window.db.ofertas.filter(o => o.id !== id); actualizarWeb(); } }
-    function eliminarEnlace(id) { window.db.enlacesVecinos = window.db.enlacesVecinos.filter(l => l.id !== id); actualizarWeb(); }
+    async function eliminarOferta(id) {
+        if (confirm('¿Eliminar elemento?')) {
+            const respaldo = [...window.db.ofertas];
+            window.db.ofertas = window.db.ofertas.filter(o => o.id !== id);
+            renderizarVista();
+            if (!(await guardarDatos()) && auth.currentUser) {
+                window.db.ofertas = respaldo;
+                renderizarVista();
+            }
+        }
+    }
+
+    async function eliminarEnlace(id) {
+        const respaldo = [...window.db.enlacesVecinos];
+        window.db.enlacesVecinos = window.db.enlacesVecinos.filter(l => l.id !== id);
+        renderizarVista();
+        if (!(await guardarDatos()) && auth.currentUser) {
+            window.db.enlacesVecinos = respaldo;
+            renderizarVista();
+        }
+    }
+
+    function activarRevelado() {
+        const elementos = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            elementos.forEach(el => el.classList.add('visible'));
+            return;
+        }
+        const observer = new IntersectionObserver((entradas, obs) => {
+            entradas.forEach(entrada => {
+                if (entrada.isIntersecting) { entrada.target.classList.add('visible'); obs.unobserve(entrada.target); }
+            });
+        }, { threshold: 0.12 });
+        elementos.forEach(el => observer.observe(el));
+    }
+    activarRevelado();
 
     cargarDatosFirebase();
 </script>
