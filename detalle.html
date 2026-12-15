@@ -142,7 +142,6 @@
             .search-results-dropdown { width: 90%; left: 5%; right: 5%; }
         }
 
-        /* ----- ESTILOS PARA EL DETALLE TIPO INFOGRAFÍA ----- */
         .curso-info-container { margin-top: 1rem; }
 
         .info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
@@ -224,7 +223,6 @@
                 <span class="badge-carpeta" id="detalleCarpeta">Categoría</span>
                 <h1 class="detalle-titulo" id="detalleTitulo">Título de la oferta</h1>
 
-                <!-- ID de la descripción donde inyectaremos HTML o Texto -->
                 <div class="detalle-descripcion" id="detalleTexto">Descripción completa...</div>
 
                 <div class="contacto-box">
@@ -234,7 +232,6 @@
                     </a>
                 </div>
 
-                <!-- EDITOR ADMIN -->
                 <div class="editor-admin-box" id="editorAdmin">
                     <h3 style="margin-bottom: 1rem; color: var(--primary-dark);"><i class="fa-solid fa-pen-to-square"></i> Editar esta Oferta</h3>
 
@@ -368,6 +365,14 @@
 
         const CARPETAS_DEFINIDAS = [
             { id: "Próximos Cursos", nombre: "Próximos Cursos" },
+            { id: "Informatica", nombre: "💻 Informática y Microsoft Office" },
+            { id: "Autodesk", nombre: "🏗️ Autodesk y Diseño Digital" },
+            { id: "Costos", nombre: "💰 Especialización en Costos y Presupuestos" },
+            { id: "Construccion", nombre: "👷 Cursos Técnicos en Construcción" },
+            { id: "Desarrollo", nombre: "📈 Desarrollo Profesional y Empresarial" },
+            { id: "Seguridad", nombre: "🦺 Seguridad Industrial y Construcción" },
+            { id: "Oficios", nombre: "🔧 Cursos de Oficios" },
+            { id: "Maquinaria", nombre: "🚜 Maquinaria Pesada y Operación de Equipo" },
             { id: "Área de capacitación", nombre: "Área de capacitación" }
         ];
 
@@ -611,7 +616,8 @@
                 temario: document.getElementById('editTemario').value.trim()
             };
 
-            datosDB.ofertas[index].seccion = (datosDB.ofertas[index].carpeta === "Área de capacitación") ? "catalogo" : "servicios";
+            const esCatalogoActual = (datosDB.ofertas[index].seccion === "catalogo") || (datosDB.ofertas[index].carpeta === "Área de capacitación");
+            datosDB.ofertas[index].seccion = esCatalogoActual ? "catalogo" : "servicios";
 
             const payload = { ofertas: datosDB.ofertas };
             const payloadBytes = new Blob([JSON.stringify(payload)]).size;
