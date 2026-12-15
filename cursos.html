@@ -90,7 +90,7 @@
             border-radius: 18px;
             border: 1px solid #e8eef6;
             box-shadow: 0 18px 55px rgba(18,39,80,.07);
-            margin-bottom: 3rem;
+            margin-bottom: 2rem;
             text-align: center;
         }
         .page-header::before {
@@ -106,6 +106,40 @@
         }
         .page-header h1 { color: var(--secondary); font-size: clamp(2rem, 3.6vw, 2.65rem); letter-spacing: -0.8px; margin-bottom: 0.6rem; position: relative; z-index: 1; }
         .page-header p { color: var(--texto-parrafos); font-size: 1.08rem; max-width: 680px; margin: 0 auto; position: relative; z-index: 1; }
+
+        .filtros-barra {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-bottom: 2.5rem;
+            background: white;
+            padding: 1rem 1.25rem;
+            border-radius: 16px;
+            border: 1px solid #e4ebf3;
+            box-shadow: 0 6px 20px rgba(18,39,80,.04);
+            align-items: center;
+        }
+        .filtro-btn {
+            background: #f1f5f9;
+            color: var(--secondary);
+            border: 1px solid #cbd5e1;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .filtro-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary-dark);
+            background: #eaf6fc;
+        }
+        .filtro-btn.activo {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
 
         .categoria-section { margin-bottom: 3.5rem; }
         .categoria-titulo { font-size: 1.5rem; color: var(--primary-dark); border-bottom: 3px solid var(--accent-orange); padding-bottom: 0.45rem; margin-bottom: 1.5rem; display: inline-block; font-weight: 700; }
@@ -162,7 +196,7 @@
         @media (max-width: 620px) {
             header { padding: .75rem 1rem; }
             .container { padding: 0 1rem; margin: 1.2rem auto; }
-            .page-header { padding: 1.4rem 1.1rem; border-radius: 14px; margin-bottom: 2.2rem; }
+            .page-header { padding: 1.4rem 1.1rem; border-radius: 14px; margin-bottom: 1.5rem; }
             .ofertas-grid { grid-template-columns: 1fr; }
             .oferta-card img { height: 205px; }
             .footer-content { grid-template-columns: 1fr; }
@@ -211,6 +245,8 @@
             <h1>Nuestros Cursos</h1>
             <p>Explora nuestra oferta educativa organizada por áreas de especialización para impulsar tu desarrollo profesional.</p>
         </div>
+
+        <div class="filtros-barra" id="filtrosCategorias" aria-label="Filtrar cursos por categoría"></div>
 
         <div id="cursosContainer"></div>
     </div>
@@ -285,6 +321,7 @@
             { id: "Costos", nombre: "💰 Especialización en Costos y Presupuestos", icono: "" },
             { id: "Construccion", nombre: "👷 Cursos Técnicos en Construcción", icono: "" },
             { id: "Desarrollo", nombre: "📈 Desarrollo Profesional y Empresarial", icono: "" },
+            { id: "Seguridad", nombre: "🦺 Seguridad Industrial y Construcción", icono: "" },
             { id: "Oficios", nombre: "🔧 Cursos de Oficios", icono: "" },
             { id: "Maquinaria", nombre: "🚜 Maquinaria Pesada y Operación de Equipo", icono: "" }
         ];
@@ -299,6 +336,7 @@
         const urlParams = new URLSearchParams(window.location.search);
         const esAdmin = urlParams.get('modo') === 'editar';
         const urlAdminParam = esAdmin ? '?modo=editar' : '';
+        let categoriaActiva = urlParams.get('categoria') || 'TODAS';
 
         if (esAdmin) {
             document.body.classList.add('es-admin');
@@ -311,21 +349,36 @@
         document.getElementById('btnNavNosotros').href = `nosotros.html${urlAdminParam}`;
         document.getElementById('btnCotizarView').href = `index.html${urlAdminParam}#contacto`;
 
+        function esElementoCatalogo(item) {
+            const seccion = item.seccion || "servicios";
+            return seccion === "catalogo" || (!item.seccion && item.carpeta === "Área de capacitación");
+        }
+
+        function renderizarFiltros() {
+            const barra = document.getElementById('filtrosCategorias');
+            if (!barra) return;
+            barra.innerHTML = '';
+
+            const opciones = [{ id: 'TODAS', texto: 'Todas las categorías' }, ...CARPETAS_DEFINIDAS.map(c => ({ id: c.id, texto: `${c.icono} ${c.nombre}`.trim() }))];
+
+            opciones.forEach(op => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `filtro-btn${categoriaActiva === op.id ? ' activo' : ''}`;
+                btn.innerText = op.texto;
+                btn.addEventListener('click', () => {
+                    categoriaActiva = op.id;
+                    renderizarFiltros();
+                    renderizarCursos();
+                    activarRevelado();
+                });
+                barra.appendChild(btn);
+            });
+        }
+
         function activarRevelado() {
             const elementos = document.querySelectorAll('.reveal');
-            if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                elementos.forEach(el => el.classList.add('visible'));
-                return;
-            }
-            const observer = new IntersectionObserver((entradas, obs) => {
-                entradas.forEach(entrada => {
-                    if (entrada.isIntersecting) {
-                        entrada.target.classList.add('visible');
-                        obs.unobserve(entrada.target);
-                    }
-                });
-            }, { threshold: 0.12 });
-            elementos.forEach(el => observer.observe(el));
+            elementos.forEach(el => el.classList.add('visible'));
         }
 
         async function cargarDatos() {
@@ -344,6 +397,7 @@
                         document.getElementById('nombreEmpresaView').href = `index.html${urlAdminParam}`;
                     }
 
+                    renderizarFiltros();
                     renderizarCursos();
                     renderizarEnlacesVecinos();
                     configurarBuscador();
@@ -359,10 +413,14 @@
         function renderizarCursos() {
             const contenedor = document.getElementById('cursosContainer');
             contenedor.innerHTML = '';
-            const ofertas = datosDB.ofertas || [];
+            const cursosSolo = (datosDB.ofertas || []).filter(o => !esElementoCatalogo(o));
 
-            CARPETAS_DEFINIDAS.forEach(carpeta => {
-                const cursosDeEstaCarpeta = ofertas.filter(o => (o.carpeta || CARPETAS_DEFINIDAS[0].id) === carpeta.id);
+            const carpetasAmostrar = categoriaActiva === 'TODAS'
+                ? CARPETAS_DEFINIDAS
+                : CARPETAS_DEFINIDAS.filter(c => c.id === categoriaActiva);
+
+            carpetasAmostrar.forEach(carpeta => {
+                const cursosDeEstaCarpeta = cursosSolo.filter(o => (o.carpeta || CARPETAS_DEFINIDAS[0].id) === carpeta.id);
 
                 if (cursosDeEstaCarpeta.length > 0) {
                     const seccion = document.createElement('div');
@@ -416,11 +474,12 @@
             });
 
             if (contenedor.innerHTML === '') {
+                const esFiltroEspecifico = categoriaActiva !== 'TODAS';
                 contenedor.innerHTML = `
                     <div class="empty-courses">
                         <i class="fa-regular fa-calendar-check"></i>
-                        <h3>Aún no hay cursos publicados</h3>
-                        <p>Consulta nuestro catálogo completo o contáctanos para solicitar información.</p>
+                        <h3>${esFiltroEspecifico ? 'No hay cursos publicados en esta categoría por el momento' : 'Aún no hay cursos publicados'}</h3>
+                        <p>${esFiltroEspecifico ? 'Selecciona otra categoría o consulta nuestro catálogo completo.' : 'Consulta nuestro catálogo completo o contáctanos para solicitar información.'}</p>
                         <a href="catalogo.html${urlAdminParam}">Explorar catálogo <i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                 `;
@@ -468,12 +527,13 @@
                         item.href = `detalle.html?id=${o.id}${esAdmin ? '&modo=editar' : ''}`;
 
                         const imgSrc = o.img || 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23cbd5e1"/><text x="50%" y="50%" fill="%2394a3b8" dominant-baseline="middle" text-anchor="middle">Curso</text></svg>';
+                        const etiqueta = esElementoCatalogo(o) ? 'Catálogo' : (o.carpeta || 'Próximos Cursos');
 
                         item.innerHTML = `
                             <img src="${imgSrc}" alt="${o.titulo}">
                             <div>
                                 <div style="font-weight: 600; font-size: 0.85rem; color: #0f172a;">${o.titulo}</div>
-                                <span style="font-size: 0.75rem; color: #0284c7; font-weight: bold;">${o.carpeta || 'Próximos Cursos'}</span>
+                                <span style="font-size: 0.75rem; color: #0284c7; font-weight: bold;">${etiqueta}</span>
                             </div>
                         `;
                         searchResults.appendChild(item);
