@@ -110,25 +110,36 @@
         .filtros-barra {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.65rem;
-            margin-bottom: 2.5rem;
+            justify-content: center;
+            align-items: center;
+            gap: 0.6rem 0.7rem;
+            max-width: 1060px;
+            margin: 0 auto 2.5rem auto;
             background: white;
-            padding: 1rem 1.25rem;
+            padding: 1.15rem 1.35rem;
             border-radius: 16px;
             border: 1px solid #e4ebf3;
             box-shadow: 0 6px 20px rgba(18,39,80,.04);
-            align-items: center;
         }
         .filtro-btn {
-            background: #f1f5f9;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: #f8fafc;
             color: var(--secondary);
             border: 1px solid #cbd5e1;
-            padding: 0.5rem 1rem;
+            padding: 0.48rem 0.92rem;
             border-radius: 50px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .filtro-btn i {
+            color: var(--primary);
+            font-size: 0.85rem;
+            transition: color 0.2s ease;
         }
         .filtro-btn:hover {
             border-color: var(--primary);
@@ -140,9 +151,26 @@
             color: white;
             border-color: var(--secondary);
         }
+        .filtro-btn.activo i {
+            color: var(--accent-orange);
+        }
 
         .categoria-section { margin-bottom: 3.5rem; }
-        .categoria-titulo { font-size: 1.5rem; color: var(--primary-dark); border-bottom: 3px solid var(--accent-orange); padding-bottom: 0.45rem; margin-bottom: 1.5rem; display: inline-block; font-weight: 700; }
+        .categoria-titulo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            border-bottom: 3px solid var(--accent-orange);
+            padding-bottom: 0.45rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+        .categoria-titulo i {
+            color: var(--secondary);
+            font-size: 1.25rem;
+        }
 
         .ofertas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
         .oferta-card { background: white; border-radius: 16px; box-shadow: 0 8px 25px rgba(18,39,80,.06); border: 1px solid #e2e8f0; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; }
@@ -197,6 +225,8 @@
             header { padding: .75rem 1rem; }
             .container { padding: 0 1rem; margin: 1.2rem auto; }
             .page-header { padding: 1.4rem 1.1rem; border-radius: 14px; margin-bottom: 1.5rem; }
+            .filtros-barra { padding: 0.9rem 0.85rem; border-radius: 14px; }
+            .filtro-btn { font-size: 0.84rem; padding: 0.45rem 0.8rem; }
             .ofertas-grid { grid-template-columns: 1fr; }
             .oferta-card img { height: 205px; }
             .footer-content { grid-template-columns: 1fr; }
@@ -315,15 +345,15 @@
         }
 
         const CARPETAS_DEFINIDAS = [
-            { id: "Próximos Cursos", nombre: "Próximos Cursos", icono: "🚀" },
-            { id: "Informatica", nombre: "💻 Informática y Microsoft Office", icono: "" },
-            { id: "Autodesk", nombre: "🏗️ Autodesk y Diseño Digital", icono: "" },
-            { id: "Costos", nombre: "💰 Especialización en Costos y Presupuestos", icono: "" },
-            { id: "Construccion", nombre: "👷 Cursos Técnicos en Construcción", icono: "" },
-            { id: "Desarrollo", nombre: "📈 Desarrollo Profesional y Empresarial", icono: "" },
-            { id: "Seguridad", nombre: "🦺 Seguridad Industrial y Construcción", icono: "" },
-            { id: "Oficios", nombre: "🔧 Cursos de Oficios", icono: "" },
-            { id: "Maquinaria", nombre: "🚜 Maquinaria Pesada y Operación de Equipo", icono: "" }
+            { id: "Próximos Cursos", nombre: "Próximos Cursos", iconoClase: "fa-solid fa-rocket" },
+            { id: "Informatica", nombre: "Informática y Office", iconoClase: "fa-solid fa-laptop-code" },
+            { id: "Autodesk", nombre: "Autodesk y Diseño", iconoClase: "fa-solid fa-compass-drafting" },
+            { id: "Costos", nombre: "Costos y Presupuestos", iconoClase: "fa-solid fa-calculator" },
+            { id: "Construccion", nombre: "Técnicos en Construcción", iconoClase: "fa-solid fa-helmet-safety" },
+            { id: "Desarrollo", nombre: "Desarrollo Profesional", iconoClase: "fa-solid fa-chart-line" },
+            { id: "Seguridad", nombre: "Seguridad Industrial", iconoClase: "fa-solid fa-shield-halved" },
+            { id: "Oficios", nombre: "Cursos de Oficios", iconoClase: "fa-solid fa-wrench" },
+            { id: "Maquinaria", nombre: "Maquinaria Pesada", iconoClase: "fa-solid fa-truck-pickup" }
         ];
 
         let datosDB = {};
@@ -359,13 +389,16 @@
             if (!barra) return;
             barra.innerHTML = '';
 
-            const opciones = [{ id: 'TODAS', texto: 'Todas las categorías' }, ...CARPETAS_DEFINIDAS.map(c => ({ id: c.id, texto: `${c.icono} ${c.nombre}`.trim() }))];
+            const opciones = [
+                { id: 'TODAS', nombre: 'Todas las categorías', iconoClase: 'fa-solid fa-layer-group' },
+                ...CARPETAS_DEFINIDAS
+            ];
 
             opciones.forEach(op => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = `filtro-btn${categoriaActiva === op.id ? ' activo' : ''}`;
-                btn.innerText = op.texto;
+                btn.innerHTML = `<i class="${op.iconoClase}" aria-hidden="true"></i><span>${op.nombre}</span>`;
                 btn.addEventListener('click', () => {
                     categoriaActiva = op.id;
                     renderizarFiltros();
@@ -428,7 +461,7 @@
 
                     const titulo = document.createElement('h2');
                     titulo.className = 'categoria-titulo';
-                    titulo.innerHTML = `${carpeta.icono} ${carpeta.nombre}`.trim();
+                    titulo.innerHTML = `<i class="${carpeta.iconoClase}" aria-hidden="true"></i><span>${carpeta.nombre}</span>`;
                     seccion.appendChild(titulo);
 
                     const grid = document.createElement('div');
