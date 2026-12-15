@@ -127,7 +127,6 @@
         .admin-link-item { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 0.4rem; margin-top: 0.4rem; border-radius: 4px; border: 1px solid #e2e8f0; font-size: 0.8rem;}
         .btn-mini-borrar { background: #ef4444; color: white; border: none; padding: 0.1rem 0.4rem; border-radius: 3px; cursor: pointer;}
 
-        /* Secciones visuales de la imagen */
         .explora-section { margin: 4rem 0; }
         .explora-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2rem; }
         .explora-card { position: relative; min-height: 200px; padding: 1.8rem; border-radius: 16px; background: white; border: 1px solid #e4ebf3; box-shadow: 0 6px 20px rgba(18,39,80,.04); text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s, border-color .25s; }
@@ -401,7 +400,6 @@
                         <div class="form-group"><input type="text" id="ofertaTitulo" placeholder="Título" required></div>
                         <div class="form-group"><textarea id="ofertaDesc" rows="2" placeholder="Descripción corta" required></textarea></div>
 
-                        <!-- Acordeón para Infografía -->
                         <details style="margin-bottom: 1rem; background: #f8fafc; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 6px;">
                             <summary style="font-weight:bold; cursor:pointer; font-size: 0.9rem; color: var(--primary-dark);">📊 Añadir formato Infografía (Opcional)</summary>
                             <div style="margin-top: 10px;">
@@ -417,13 +415,16 @@
                         </details>
 
                         <div class="form-group"><textarea id="ofertaDetalleCompleto" rows="3" placeholder="Detalle extendido (Solo si NO usas la infografía)"></textarea></div>
-                        <div class="form-group" style="display: none;"><label>Categoría / Carpeta:</label><select id="ofertaCarpetaSelect"></select></div>
                         <div class="form-group">
                             <label>Sección de destino:</label>
                             <select id="ofertaSeccionSelect">
                                 <option value="servicios">Explora nuestros próximos cursos (Inicio)</option>
                                 <option value="catalogo">Catálogo de Cursos</option>
                             </select>
+                        </div>
+                        <div class="form-group" id="grupoCategoriaCurso">
+                            <label>Categoría del curso:</label>
+                            <select id="ofertaCarpetaSelect"></select>
                         </div>
                         <div class="form-group"><input type="file" id="ofertaImgInput" accept="image/*"></div>
                         <button type="submit" class="btn-panel">Publicar</button>
@@ -549,7 +550,18 @@
         }
     });
 
-    const CARPETAS_DEFINIDAS = [{ id: "Próximos Cursos", nombre: "Próximos Cursos", icono: "🚀" }];
+    const CARPETAS_DEFINIDAS = [
+        { id: "Próximos Cursos", nombre: "Próximos Cursos", icono: "🚀" },
+        { id: "Informatica", nombre: "💻 Informática y Microsoft Office", icono: "💻" },
+        { id: "Autodesk", nombre: "🏗️ Autodesk y Diseño Digital", icono: "🏗️" },
+        { id: "Costos", nombre: "💰 Especialización en Costos y Presupuestos", icono: "💰" },
+        { id: "Construccion", nombre: "👷 Cursos Técnicos en Construcción", icono: "👷" },
+        { id: "Desarrollo", nombre: "📈 Desarrollo Profesional y Empresarial", icono: "📈" },
+        { id: "Seguridad", nombre: "🦺 Seguridad Industrial y Construcción", icono: "🦺" },
+        { id: "Oficios", nombre: "🔧 Cursos de Oficios", icono: "🔧" },
+        { id: "Maquinaria", nombre: "🚜 Maquinaria Pesada y Operación de Equipo", icono: "🚜" }
+    ];
+
     const defectoDB = { nombre: "Punto Clave Formación", heroTitulo: "Impulsamos tu crecimiento profesional", heroSubtitulo: "Capacitación práctica, actualizada y de calidad para personas y empresas.", logo: "", email: "puntoclaveformacion@gmail.com", tel: "+3347106338", wsp: "3331060030", ofertas: [], enlacesVecinos: [], carrusel: [] };
 
     window.db = defectoDB;
@@ -570,6 +582,18 @@
     document.getElementById('btnNavCatalogo').href = `catalogo.html${urlAdminParam}`;
     document.getElementById('btnNavNosotros').href = `nosotros.html${urlAdminParam}`;
     document.getElementById('enlaceVerMasCursos').href = `cursos.html${urlAdminParam}`;
+
+    function obtenerEtiquetaCategoria(idCarpeta) {
+        const encontrada = CARPETAS_DEFINIDAS.find(c => c.id === idCarpeta);
+        return encontrada ? encontrada.nombre : (idCarpeta || 'Próximos Cursos');
+    }
+
+    function sincronizarVisibilidadCategoriaEnForm() {
+        const seccionSel = document.getElementById('ofertaSeccionSelect');
+        const grupoCat = document.getElementById('grupoCategoriaCurso');
+        if (!seccionSel || !grupoCat) return;
+        grupoCat.style.display = seccionSel.value === 'catalogo' ? 'none' : 'block';
+    }
 
     async function cargarDatosFirebase() {
         try {
@@ -602,7 +626,8 @@
                     const item = document.createElement('a'); item.className = 'search-result-item';
                     item.href = `detalle.html?id=${o.id}${esAdmin ? '&modo=editar' : ''}`;
                     const imgSrc = o.img || 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23cbd5e1"/><text x="50%" y="50%" fill="%2394a3b8" dominant-baseline="middle" text-anchor="middle">Curso</text></svg>';
-                    item.innerHTML = `<img src="${imgSrc}" alt="${o.titulo}"><div><div style="font-weight: 600; font-size: 0.85rem; color: #0f172a;">${o.titulo}</div><span style="font-size: 0.75rem; color: #0284c7; font-weight: bold;">${o.carpeta || 'Próximos Cursos'}</span></div>`;
+                    const etiqueta = o.seccion === 'catalogo' ? 'Catálogo' : obtenerEtiquetaCategoria(o.carpeta);
+                    item.innerHTML = `<img src="${imgSrc}" alt="${o.titulo}"><div><div style="font-weight: 600; font-size: 0.85rem; color: #0f172a;">${o.titulo}</div><span style="font-size: 0.75rem; color: #0284c7; font-weight: bold;">${etiqueta}</span></div>`;
                     searchResults.appendChild(item);
                 });
             }
@@ -621,7 +646,10 @@
         const selectCarpeta = document.getElementById('ofertaCarpetaSelect');
         selectCarpeta.innerHTML = '';
         CARPETAS_DEFINIDAS.forEach(c => { const opt = document.createElement('option'); opt.value = c.id; opt.innerText = c.nombre; selectCarpeta.appendChild(opt); });
+        sincronizarVisibilidadCategoriaEnForm();
     }
+
+    document.getElementById('ofertaSeccionSelect').addEventListener('change', sincronizarVisibilidadCategoriaEnForm);
 
     async function guardarDatos() {
         if (!auth.currentUser) return; 
@@ -741,8 +769,11 @@
         e.preventDefault();
         const descCorta = document.getElementById('ofertaDesc').value;
         const descLarga = document.getElementById('ofertaDetalleCompleto').value.trim();
+        const seccionElegida = document.getElementById('ofertaSeccionSelect').value;
+        const carpetaElegida = seccionElegida === 'catalogo'
+            ? 'Área de capacitación'
+            : (document.getElementById('ofertaCarpetaSelect').value || 'Próximos Cursos');
         
-        // Objeto de la infografía
         const datosCurso = {
             fechas: document.getElementById('ofertaFechas').value.trim(),
             horario: document.getElementById('ofertaHorario').value.trim(),
@@ -759,12 +790,15 @@
             titulo: document.getElementById('ofertaTitulo').value, 
             descripcion: descCorta, 
             detalleCompleto: descLarga !== "" ? descLarga : descCorta, 
-            datosCurso: datosCurso, // Guardamos los datos estructurados
-            seccion: document.getElementById('ofertaSeccionSelect').value,
-            carpeta: "Próximos Cursos", 
+            datosCurso: datosCurso,
+            seccion: seccionElegida,
+            carpeta: carpetaElegida, 
             img: ofertaImgBase64 
         });
-        ofertaImgBase64 = ""; document.getElementById('ofertaForm').reset(); actualizarWeb();
+        ofertaImgBase64 = "";
+        document.getElementById('ofertaForm').reset();
+        sincronizarVisibilidadCategoriaEnForm();
+        actualizarWeb();
     });
 
     document.getElementById('enlaceForm').addEventListener('submit', (e) => { e.preventDefault(); window.db.enlacesVecinos.push({ id: Date.now(), nombre: document.getElementById('enlaceNombre').value, url: document.getElementById('enlaceUrl').value, icono: document.getElementById('enlaceIcono').value }); document.getElementById('enlaceForm').reset(); actualizarWeb(); });
