@@ -284,7 +284,6 @@
             <a id="btnNavCatalogo" href="catalogo.html" class="active">Catálogo de cursos</a>
             <a id="btnNavNosotros" href="nosotros.html">Nosotros</a>
 
-            <!-- Buscador Lupa -->
             <div class="search-box">
                 <i class="fa-solid fa-magnifying-glass search-icon"></i>
                 <input type="text" id="searchInput" class="search-input" placeholder="Buscar curso...">
@@ -547,7 +546,7 @@
 
             const ofertasFiltradas = window.db.ofertas.filter(o => {
                 const seccion = o.seccion ? o.seccion : "servicios";
-                return seccion === "catalogo" || o.carpeta === "Área de capacitación";
+                return seccion === "catalogo" || (!o.seccion && o.carpeta === "Área de capacitación");
             });
 
             if (ofertasFiltradas.length === 0) {
